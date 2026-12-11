@@ -1,3 +1,6 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
 # Godot 4.2+ specific ignores
 ~*.dll
 
@@ -6,7 +9,7 @@
 .nomedia
 
 # Godot-specific ignores
-.import/
+.import/s
 export.cfg
 export_credentials.cfg
 *.tmp
