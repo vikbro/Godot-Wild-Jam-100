@@ -4,7 +4,6 @@
 [ext_resource type="Shader" uid="uid://doscmi5hsxyyr" path="res://shaders/wheel.gdshader" id="2_awlun"]
 [ext_resource type="Shader" uid="uid://cpkgbbbmio0e3" path="res://shaders/test.gdshader" id="2_crmlf"]
 [ext_resource type="Texture2D" uid="uid://bjsht7jlnnfwr" path="res://icon.svg" id="3_f4ili"]
-[ext_resource type="Script" uid="uid://drjumehwv2q2n" path="res://scripts/Stats.gd" id="3_xm00b"]
 [ext_resource type="Texture2D" uid="uid://jujhockt7lg4" path="res://sprites/arrow.png" id="4_ar12k"]
 [ext_resource type="Shader" uid="uid://blmf6h8hfu3pj" path="res://shaders/test1.gdshader" id="4_ybp78"]
 
@@ -38,7 +37,7 @@ shader_parameter/colors = PackedVector4Array(0, 1, 0, 1, 1, 0, 0, 1, 0, 0, 1, 1,
 shader_parameter/weights = PackedFloat32Array(20, 80, 50, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/numberOfSegments = 1
 
-[node name="Control" type="Control" unique_id=285697308 node_paths=PackedStringArray("playerStats", "startingLabel")]
+[node name="Control" type="Control" unique_id=285697308 node_paths=PackedStringArray("startingLabel")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -50,7 +49,6 @@ grow_vertical = 2
 pivot_offset = Vector2(150, 150)
 script = ExtResource("1_jvtuh")
 maxSpeed = 900.0
-playerStats = NodePath("Stats")
 startingLabel = NodePath("Label")
 
 [node name="TextureRect2" type="TextureRect" parent="." unique_id=513586677]
@@ -83,12 +81,6 @@ offset_right = 300.0
 offset_bottom = 300.0
 pivot_offset_ratio = Vector2(0.5, 0.5)
 texture = SubResource("GradientTexture2D_jvtuh")
-
-[node name="Stats" type="Node" parent="." unique_id=353457692]
-script = ExtResource("3_xm00b")
-maxHP = 100
-isPlayer = true
-metadata/_custom_type_script = "uid://drjumehwv2q2n"
 
 [node name="Label" type="Label" parent="." unique_id=839936327]
 visible = false

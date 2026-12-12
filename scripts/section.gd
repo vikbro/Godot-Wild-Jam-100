@@ -8,5 +8,5 @@ func GetName()->String:
 func Selected(strength:int, target:Stats)->void:
 	pass
 
-func ChooseTarget() -> Stats:
-	return null
+func ChooseTarget():
+	pass

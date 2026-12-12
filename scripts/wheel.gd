@@ -19,7 +19,6 @@ var rng = RandomNumberGenerator.new()
 var currentRotation = 0
 
 @export var maxSpeed:float
-@export var playerStats:Stats
 @export var startingLabel:Label
 
 static var instance:Wheel
@@ -99,7 +98,7 @@ func _physics_process(delta: float) -> void:
 		if currentSpeed<1:
 			var section:SectionToWeight = NormalizeAndFindSection()
 			canSpin = true;
-			section.section.Selected(section.weight, playerStats)
+			section.section.Selected(section.weight, null)
 
 func CalculateAcceleration() ->float:
 	return -maxSpeed/timeToSpinFor

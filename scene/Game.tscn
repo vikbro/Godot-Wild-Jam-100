@@ -45,7 +45,4 @@ offset_right = 40.0
 offset_bottom = 40.0
 fill_mode = 4
 
-[node name="Node2D" type="Node2D" parent="." unique_id=28618953]
-position = Vector2(-499, 19)
-
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
