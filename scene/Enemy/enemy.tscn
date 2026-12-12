@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://dj0r2dc3t4kys"]
+
+[ext_resource type="Script" uid="uid://bv4atrg8ig06j" path="res://scripts/Enemy/enemy.gd" id="1_pmhfd"]
+[ext_resource type="Texture2D" uid="uid://bjsht7jlnnfwr" path="res://icon.svg" id="2_7jwvu"]
+[ext_resource type="Resource" uid="uid://kboc0uftgfh0" path="res://enemies/test/test_enemy.tres" id="2_mhnji"]
+[ext_resource type="PackedScene" uid="uid://cuk7pb2a4rkhv" path="res://scene/UI/stats_ui.tscn" id="3_mhnji"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cyhfe"]
+size = Vector2(62, 62)
+
+[node name="Enemy" type="Area2D" unique_id=493774986 groups=["enemies"]]
+collision_layer = 4
+script = ExtResource("1_pmhfd")
+stats = ExtResource("2_mhnji")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=755199717]
+self_modulate = Color(0.34901962, 1, 0.33333334, 1)
+scale = Vector2(0.43749994, 0.43749994)
+texture = ExtResource("2_7jwvu")
+
+[node name="Arrow" type="Sprite2D" parent="." unique_id=1072651755]
+self_modulate = Color(18.892157, 18.892157, 18.892157, 1)
+position = Vector2(0, -85)
+scale = Vector2(0.125, 0.625)
+texture = ExtResource("2_7jwvu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=890999768]
+shape = SubResource("RectangleShape2D_cyhfe")
+
+[node name="StatsUI" parent="." unique_id=1587803257 instance=ExtResource("3_mhnji")]
+offset_top = 33.0
+offset_bottom = 49.0

@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://cuk7pb2a4rkhv"]
+
+[ext_resource type="Texture2D" uid="uid://bjsht7jlnnfwr" path="res://icon.svg" id="1_e3pfa"]
+[ext_resource type="Script" uid="uid://da5hbbp311mhy" path="res://scripts/UI/stats_ui.gd" id="1_omk4d"]
+
+[node name="StatsUI" type="HBoxContainer" unique_id=1587803257]
+custom_maximum_size = Vector2(360, 64)
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -45.0
+offset_right = 45.0
+offset_bottom = 16.0
+grow_horizontal = 2
+size_flags_horizontal = 4
+alignment = 1
+script = ExtResource("1_omk4d")
+
+[node name="Block" type="HBoxContainer" parent="." unique_id=419842449]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="BlockTexture" type="TextureRect" parent="Block" unique_id=767045149]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 2
+texture = ExtResource("1_e3pfa")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="BlockLabel" type="Label" parent="Block" unique_id=730812572]
+unique_name_in_owner = true
+layout_mode = 2
+text = "100"
+resize_font_to_fit = true
+
+[node name="Health" type="HBoxContainer" parent="." unique_id=93910238]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HealthTexture" type="TextureRect" parent="Health" unique_id=1998503013]
+modulate = Color(1, 0, 0, 1)
+layout_mode = 2
+texture = ExtResource("1_e3pfa")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="HealthLabel" type="Label" parent="Health" unique_id=284750474]
+unique_name_in_owner = true
+layout_mode = 2
+text = "100"
+resize_font_to_fit = true
