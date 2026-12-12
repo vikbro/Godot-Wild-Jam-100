@@ -1,12 +1,49 @@
-[gd_scene format=3 uid="uid://ckv4vt0iycnvh"]
+[gd_scene format=4 uid="uid://ckv4vt0iycnvh"]
 
 [ext_resource type="Script" uid="uid://lob25d2a2qkr" path="res://scripts/wheel.gd" id="1_jvtuh"]
+[ext_resource type="Shader" uid="uid://doscmi5hsxyyr" path="res://shaders/wheel.gdshader" id="2_awlun"]
+[ext_resource type="Script" uid="uid://drjumehwv2q2n" path="res://scripts/Stats.gd" id="3_xm00b"]
 
-[node name="Control" type="Control" unique_id=285697308]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4aemu"]
+shader = ExtResource("2_awlun")
+shader_parameter/colors = PackedVector4Array(0, 1, 0, 1, 1, 0, 0, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/weights = PackedFloat32Array(20, 80, 50, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/numberOfSegments = 3
+
+[sub_resource type="Gradient" id="Gradient_jvtuh"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.59143966)
+colors = PackedColorArray(0, 0, 0, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_jvtuh"]
+gradient = SubResource("Gradient_jvtuh")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[node name="Control" type="Control" unique_id=285697308 node_paths=PackedStringArray("playerStats")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_right = -852.0
+offset_bottom = -348.0
 grow_horizontal = 2
 grow_vertical = 2
+pivot_offset = Vector2(150, 150)
 script = ExtResource("1_jvtuh")
+maxSpeed = 900.0
+playerStats = NodePath("Stats")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=270198929]
+texture_filter = 1
+material = SubResource("ShaderMaterial_4aemu")
+layout_mode = 0
+offset_right = 300.0
+offset_bottom = 300.0
+texture = SubResource("GradientTexture2D_jvtuh")
+
+[node name="Stats" type="Node" parent="." unique_id=353457692]
+script = ExtResource("3_xm00b")
+maxHP = 100
+isPlayer = true
+metadata/_custom_type_script = "uid://drjumehwv2q2n"
