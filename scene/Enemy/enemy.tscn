@@ -19,6 +19,7 @@ scale = Vector2(0.43749994, 0.43749994)
 texture = ExtResource("2_7jwvu")
 
 [node name="Arrow" type="Sprite2D" parent="." unique_id=1072651755]
+visible = false
 self_modulate = Color(18.892157, 18.892157, 18.892157, 1)
 position = Vector2(0, -85)
 scale = Vector2(0.125, 0.625)
@@ -30,3 +31,6 @@ shape = SubResource("RectangleShape2D_cyhfe")
 [node name="StatsUI" parent="." unique_id=1587803257 instance=ExtResource("3_mhnji")]
 offset_top = 33.0
 offset_bottom = 49.0
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="area_exited" from="." to="." method="_on_area_exited"]

@@ -10,19 +10,13 @@ script = ExtResource("1_e3qdy")
 
 [node name="AttackAction" type="Node" parent="." unique_id=1908726474]
 script = ExtResource("2_me3p6")
-damage = null
 type = 1
-chance_weight = null
+chance_weight = 1
 
 [node name="BlockAction" type="Node" parent="." unique_id=590461762]
 script = ExtResource("3_g1o0s")
-block = null
 type = 1
-chance_weight = null
+chance_weight = 1
 
 [node name="MegaBlockAction" type="Node" parent="." unique_id=1419833580]
 script = ExtResource("4_uoemu")
-block = null
-hp_threshold = null
-type = null
-chance_weight = null
