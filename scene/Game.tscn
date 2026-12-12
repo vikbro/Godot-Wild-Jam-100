@@ -2,15 +2,50 @@
 
 [ext_resource type="PackedScene" uid="uid://ckv4vt0iycnvh" path="res://scene/wheel.tscn" id="1_4aemu"]
 [ext_resource type="Script" uid="uid://orlq4pq0utg8" path="res://scripts/GameManager.gd" id="1_e7hha"]
+[ext_resource type="Texture2D" uid="uid://jujhockt7lg4" path="res://sprites/arrow.png" id="3_t585p"]
 
 [node name="Game" type="Node2D" unique_id=1527824172 node_paths=PackedStringArray("wheel")]
 script = ExtResource("1_e7hha")
 wheel = NodePath("Control")
 
 [node name="Control" parent="." unique_id=285697308 instance=ExtResource("1_4aemu")]
-offset_left = -500.0
-offset_top = 20.0
-offset_right = -500.0
-offset_bottom = 20.0
+offset_left = -499.0
+offset_top = 19.0
+offset_right = -499.0
+offset_bottom = 19.0
+
+[node name="TextureRect2" type="TextureRect" parent="." unique_id=683814018]
+offset_left = -526.0
+offset_top = 155.0
+offset_right = -426.0
+offset_bottom = 185.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = ExtResource("3_t585p")
+expand_mode = 1
+stretch_mode = 4
+flip_h = true
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1238842087]
+
+[node name="Button" type="Button" parent="." unique_id=296649192]
+offset_left = 297.0
+offset_top = 194.0
+offset_right = 483.0
+offset_bottom = 255.0
+text = "SPIN"
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1500484910]
+offset_left = -470.0
+offset_top = -249.0
+offset_right = -316.0
+offset_bottom = -95.0
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=762378103]
+offset_right = 40.0
+offset_bottom = 40.0
+fill_mode = 4
+
+[node name="Node2D" type="Node2D" parent="." unique_id=28618953]
+position = Vector2(-499, 19)
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

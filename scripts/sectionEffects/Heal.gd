@@ -1,6 +1,9 @@
 class_name Heal
 
-extends Node
+extends Section
 
-func Selected(strength:int)->void:
+func GetName()->String:
+	return "Heal"
+
+func Selected(strength:int, target:Stats)->void:
 	Wheel.instance.playerStats.Heal(strength)

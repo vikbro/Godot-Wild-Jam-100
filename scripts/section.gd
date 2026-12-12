@@ -2,7 +2,10 @@ class_name Section
 
 extends Node
 
-func Selected(strength:int)->void:
+func GetName()->String:
+	return "noSectionType"
+
+func Selected(strength:int, target:Stats)->void:
 	pass
 
 func ChooseTarget() -> Stats:

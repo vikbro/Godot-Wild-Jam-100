@@ -2,13 +2,17 @@
 
 [ext_resource type="Script" uid="uid://lob25d2a2qkr" path="res://scripts/wheel.gd" id="1_jvtuh"]
 [ext_resource type="Shader" uid="uid://doscmi5hsxyyr" path="res://shaders/wheel.gdshader" id="2_awlun"]
+[ext_resource type="Shader" uid="uid://cpkgbbbmio0e3" path="res://shaders/test.gdshader" id="2_crmlf"]
+[ext_resource type="Texture2D" uid="uid://bjsht7jlnnfwr" path="res://icon.svg" id="3_f4ili"]
 [ext_resource type="Script" uid="uid://drjumehwv2q2n" path="res://scripts/Stats.gd" id="3_xm00b"]
+[ext_resource type="Texture2D" uid="uid://jujhockt7lg4" path="res://sprites/arrow.png" id="4_ar12k"]
+[ext_resource type="Shader" uid="uid://blmf6h8hfu3pj" path="res://shaders/test1.gdshader" id="4_ybp78"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_4aemu"]
-shader = ExtResource("2_awlun")
-shader_parameter/colors = PackedVector4Array(0, 1, 0, 1, 1, 0, 0, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/weights = PackedFloat32Array(20, 80, 50, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/numberOfSegments = 3
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_f4ili"]
+shader = ExtResource("2_crmlf")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_crmlf"]
+shader = ExtResource("4_ybp78")
 
 [sub_resource type="Gradient" id="Gradient_jvtuh"]
 interpolation_mode = 1
@@ -20,7 +24,21 @@ gradient = SubResource("Gradient_jvtuh")
 fill = 1
 fill_from = Vector2(0.5, 0.5)
 
-[node name="Control" type="Control" unique_id=285697308 node_paths=PackedStringArray("playerStats")]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4aemu"]
+shader = ExtResource("2_awlun")
+shader_parameter/rect_size = Vector2(300, 300)
+shader_parameter/use_my_uv = true
+shader_parameter/screenSize = Vector2(3743, 1802)
+shader_parameter/texture1 = ExtResource("3_f4ili")
+shader_parameter/texture2 = ExtResource("4_ar12k")
+shader_parameter/texture3 = ExtResource("3_f4ili")
+shader_parameter/texture4 = ExtResource("4_ar12k")
+shader_parameter/texture5 = ExtResource("3_f4ili")
+shader_parameter/colors = PackedVector4Array(0, 1, 0, 1, 1, 0, 0, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/weights = PackedFloat32Array(20, 80, 50, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/numberOfSegments = 1
+
+[node name="Control" type="Control" unique_id=285697308 node_paths=PackedStringArray("playerStats", "startingLabel")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -33,6 +51,29 @@ pivot_offset = Vector2(150, 150)
 script = ExtResource("1_jvtuh")
 maxSpeed = 900.0
 playerStats = NodePath("Stats")
+startingLabel = NodePath("Label")
+
+[node name="TextureRect2" type="TextureRect" parent="." unique_id=513586677]
+visible = false
+material = SubResource("ShaderMaterial_f4ili")
+layout_mode = 0
+offset_left = -602.0
+offset_top = -496.0
+offset_right = 3141.0
+offset_bottom = 1306.0
+texture = ExtResource("3_f4ili")
+
+[node name="TextureRect3" type="TextureRect" parent="TextureRect2" unique_id=363033442]
+texture_filter = 1
+material = SubResource("ShaderMaterial_crmlf")
+layout_mode = 0
+offset_left = 661.0
+offset_top = 877.0
+offset_right = 1361.0
+offset_bottom = 1577.0
+rotation = -0.82728606
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = SubResource("GradientTexture2D_jvtuh")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=270198929]
 texture_filter = 1
@@ -40,6 +81,7 @@ material = SubResource("ShaderMaterial_4aemu")
 layout_mode = 0
 offset_right = 300.0
 offset_bottom = 300.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
 texture = SubResource("GradientTexture2D_jvtuh")
 
 [node name="Stats" type="Node" parent="." unique_id=353457692]
@@ -47,3 +89,15 @@ script = ExtResource("3_xm00b")
 maxHP = 100
 isPlayer = true
 metadata/_custom_type_script = "uid://drjumehwv2q2n"
+
+[node name="Label" type="Label" parent="." unique_id=839936327]
+visible = false
+modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_left = 36.0
+offset_top = 138.0
+offset_right = 150.75192
+offset_bottom = 164.90714
+rotation = 0.41887903
+pivot_offset_ratio = Vector2(1, 0.5)
+text = "Deal DMG"

@@ -5,9 +5,15 @@ extends Node2D
 @export var wheel:Wheel
 
 func _ready() -> void:
-	var section:Section = Section.new();
-	wheel.AddNewSection(section, 100, Color.RED)
-	wheel.AddNewSection(section, 50, Color.PINK)
-	wheel.AddNewSection(section, 50, Color.GREEN)
+	var heal:Section = Heal.new();
+	var dmg:Section = DamageSelf.new();
+	
+	wheel.AddNewSection(heal, 100, Color.RED)
+	wheel.AddNewSection(dmg, 100, Color.BLUE)
 	
 	wheel.Spin()
+
+
+func _on_button_pressed() -> void:
+	wheel.Spin()
+	pass # Replace with function body.
