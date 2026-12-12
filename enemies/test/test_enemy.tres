@@ -1,10 +1,12 @@
 [gd_resource type="Resource" script_class="EnemyStats" format=3 uid="uid://kboc0uftgfh0"]
 
+[ext_resource type="PackedScene" uid="uid://dv4vnndkknn5s" path="res://enemies/test/test_enemy_ai.tscn" id="1_2c2fr"]
 [ext_resource type="Script" uid="uid://da3u6107w3pen" path="res://custom_resources/enemy_stats.gd" id="1_gjv3m"]
 [ext_resource type="Texture2D" uid="uid://buhsgkhnthnlg" path="res://sunny!.png" id="1_k4y2i"]
 
 [resource]
 script = ExtResource("1_gjv3m")
+ai = ExtResource("1_2c2fr")
 max_health = 10
 art = ExtResource("1_k4y2i")
 metadata/_custom_type_script = "uid://da3u6107w3pen"
