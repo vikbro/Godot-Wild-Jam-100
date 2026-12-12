@@ -8,7 +8,7 @@ func perform_action() -> void:
 	
 	var block_effect := BlockEffect.new()
 	block_effect.amount = block
-	block_effect.effect([enemy])
+	block_effect.execute([enemy])
 	
 #	Delay for enemy actions -> Player can see better
 	get_tree().create_timer(0.6,false).timeout.connect(

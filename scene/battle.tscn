@@ -2,11 +2,45 @@
 
 [ext_resource type="PackedScene" uid="uid://dj0r2dc3t4kys" path="res://scene/Enemy/enemy.tscn" id="1_ffp3s"]
 [ext_resource type="Script" uid="uid://boajwwxr6asvc" path="res://scene/Enemy/enemy_handler.gd" id="1_soyo5"]
+[ext_resource type="Script" uid="uid://oki8pq2fx8ox" path="res://scripts/temp_enemy_attack.gd" id="3_soyo5"]
+[ext_resource type="Texture2D" uid="uid://bjsht7jlnnfwr" path="res://icon.svg" id="4_0okv5"]
+[ext_resource type="Script" uid="uid://bmub5xrth1ngd" path="res://scripts/test_player.gd" id="4_6qw66"]
+[ext_resource type="Resource" uid="uid://evum6p74wqbm" path="res://enemies/test/test_player.tres" id="5_p56j5"]
+[ext_resource type="PackedScene" uid="uid://cuk7pb2a4rkhv" path="res://scene/UI/stats_ui.tscn" id="7_ougy3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ebedk"]
+size = Vector2(228, 72)
 
 [node name="Battle" type="Node2D" unique_id=843640977]
 
 [node name="EnemyHandler" type="Node2D" parent="." unique_id=298884696]
+position = Vector2(904, 251)
 script = ExtResource("1_soyo5")
 
 [node name="Enemy" parent="EnemyHandler" unique_id=493774986 instance=ExtResource("1_ffp3s")]
-position = Vector2(975, 276)
+
+[node name="EnemyAttack" type="Button" parent="." unique_id=1899111761]
+offset_left = 751.0
+offset_top = 60.0
+offset_right = 844.0
+offset_bottom = 103.0
+text = "Play attack"
+script = ExtResource("3_soyo5")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=620230415 groups=["player"]]
+position = Vector2(375, 266)
+script = ExtResource("4_6qw66")
+stats = ExtResource("5_p56j5")
+
+[node name="Sprite2D" type="Sprite2D" parent="Area2D" unique_id=1956784797]
+position = Vector2(71, 38)
+scale = Vector2(1.625, 0.5625)
+texture = ExtResource("4_0okv5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1915538626]
+position = Vector2(69, 38)
+shape = SubResource("RectangleShape2D_ebedk")
+
+[node name="StatsUI" parent="Area2D" unique_id=1587803257 instance=ExtResource("7_ougy3")]
+
+[connection signal="pressed" from="EnemyAttack" to="EnemyAttack" method="_on_pressed"]

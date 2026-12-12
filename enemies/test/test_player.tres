@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Stats" format=3 uid="uid://evum6p74wqbm"]
+
+[ext_resource type="Script" uid="uid://pr4isolsa623" path="res://custom_resources/stats.gd" id="1_ejf2b"]
+[ext_resource type="Texture2D" uid="uid://buhsgkhnthnlg" path="res://sunny!.png" id="1_xvpyl"]
+
+[resource]
+script = ExtResource("1_ejf2b")
+max_health = 100
+art = ExtResource("1_xvpyl")
+metadata/_custom_type_script = "uid://pr4isolsa623"
