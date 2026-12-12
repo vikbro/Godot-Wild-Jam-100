@@ -1,0 +1,13 @@
+extends Effect
+class_name BlockEffect
+
+var amount := 0
+
+func execute(targets: Array[Node]) -> void:
+	
+	for	target in targets:
+		if not target in targets:
+			continue
+		if target is Enemy: #or target is Player:
+			target.stats.block += amount
+		
