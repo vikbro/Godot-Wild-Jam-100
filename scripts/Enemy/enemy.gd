@@ -74,7 +74,6 @@ func update_action() -> void:
 	var new_conditional_action := enemy_action_picker.get_first_conditional_action()
 	if new_conditional_action and current_action != new_conditional_action:
 		current_action = new_conditional_action
-	
 
 func take_damage(damage: int) -> void:
 	if stats.health <= 0:

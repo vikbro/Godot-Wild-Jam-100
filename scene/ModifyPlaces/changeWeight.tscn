@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://c0me0t1rggffx"]
+
+[ext_resource type="PackedScene" uid="uid://ckv4vt0iycnvh" path="res://scene/wheel.tscn" id="1_egs24"]
+
+[node name="ChangeWeight" type="Node2D" unique_id=199833204]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=266763491]
+
+[node name="Control" parent="." unique_id=285697308 instance=ExtResource("1_egs24")]
+offset_left = -150.0
+offset_top = -150.0
+offset_right = -150.0
+offset_bottom = -150.0
+scale = Vector2(2, 2)

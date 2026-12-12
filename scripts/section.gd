@@ -5,7 +5,7 @@ extends Node
 func GetName()->String:
 	return "noSectionType"
 
-func Selected(strength:int, target:Stats)->void:
+func Selected(strength:int)->void:
 	pass
 
 func ChooseTarget():
