@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://dv4vnndkknn5s"]
+
+[ext_resource type="Script" uid="uid://b3g2u56eqaiyi" path="res://scripts/Enemy/enemy_action_picker.gd" id="1_e3qdy"]
+[ext_resource type="Script" uid="uid://b66lsnebh1i56" path="res://enemies/test/test_attack_action.gd" id="2_me3p6"]
+[ext_resource type="Script" uid="uid://by8w2kp564nu0" path="res://enemies/test/test_block_action.gd" id="3_g1o0s"]
+[ext_resource type="Script" uid="uid://c7le7wjp6eptj" path="res://enemies/test/test_mega_block_action.gd" id="4_uoemu"]
+
+[node name="TestEnemyAI" type="Node" unique_id=1952382260]
+script = ExtResource("1_e3qdy")
+
+[node name="AttackAction" type="Node" parent="." unique_id=1908726474]
+script = ExtResource("2_me3p6")
+damage = null
+type = 1
+chance_weight = null
+
+[node name="BlockAction" type="Node" parent="." unique_id=590461762]
+script = ExtResource("3_g1o0s")
+block = null
+type = 1
+chance_weight = null
+
+[node name="MegaBlockAction" type="Node" parent="." unique_id=1419833580]
+script = ExtResource("4_uoemu")
+block = null
+hp_threshold = null
+type = null
+chance_weight = null

@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://kf7s4ais4ng1"]
+
+[ext_resource type="PackedScene" uid="uid://dj0r2dc3t4kys" path="res://scene/Enemy/enemy.tscn" id="1_ffp3s"]
+[ext_resource type="Script" uid="uid://boajwwxr6asvc" path="res://scene/Enemy/enemy_handler.gd" id="1_soyo5"]
+
+[node name="Battle" type="Node2D" unique_id=843640977]
+
+[node name="EnemyHandler" type="Node2D" parent="." unique_id=298884696]
+script = ExtResource("1_soyo5")
+
+[node name="Enemy" parent="EnemyHandler" unique_id=493774986 instance=ExtResource("1_ffp3s")]
+position = Vector2(975, 276)
