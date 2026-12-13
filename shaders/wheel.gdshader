@@ -1,5 +1,8 @@
 shader_type canvas_item;
 
+uniform float angleToHighlight;
+uniform bool toHighlight;
+
 uniform vec2 rect_size = vec2(300.0, 300.0); // match the node's size
 uniform bool use_my_uv = true;
 
@@ -71,11 +74,32 @@ bool isOnTheEdge(float angle, float currentCount, float distance_)
 	return difference<(0.001)/distance_;
 }
 
+int findIndex(float total)
+{
+	float current = 0.0;
+	for(int i = 0; i<numberOfSegments; i++)
+	{
+		current += weights[i];
+		
+		if(current/total > angleToHighlight/(2.0*PI))
+		{
+			return i;
+		}
+	}
+	return numberOfSegments-1;
+}
+
 void fragment() {
 	float total = 0.0;
 	for(int i = 0; i<numberOfSegments; i++)
 	{
 		total += weights[i];
+	}
+	
+	int highlightIndex = 0;
+	if(toHighlight)
+	{
+		highlightIndex = findIndex(total);
 	}
 	
 	if(COLOR == vec4(0,0,0,1))
@@ -99,6 +123,10 @@ void fragment() {
 				COLOR = GetTexturePixel(i);
 				COLOR = (COLOR + colors[i]*0.6)/2.0;
 				COLOR += vec4(0,0,0,1);
+				if(toHighlight&&i == highlightIndex)
+				{
+					COLOR = vec4(1,1,1,1);
+				}
 				break;
 			}
 		}

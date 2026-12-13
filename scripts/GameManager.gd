@@ -12,9 +12,9 @@ func _ready() -> void:
 	var split:Section = Split.new();
 	
 	Wheel.instance.AddNewSection(dmg, 100, Color.BLUE)
-	Wheel.instance.AddNewSection(split, 150, Color.BLUE)
-	Wheel.instance.AddNewSection(heal, 150, Color.BLUE)
-	Wheel.instance.AddNewSection(split, 150, Color.BLUE)
+	Wheel.instance.AddNewSection(split, 150, Color.RED)
+	Wheel.instance.AddNewSection(heal, 150, Color.GREEN)
+	Wheel.instance.AddNewSection(split, 150, Color.PURPLE)
 	
 	Wheel.instance.Spin()
 

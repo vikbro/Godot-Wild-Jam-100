@@ -2,11 +2,13 @@
 
 [ext_resource type="PackedScene" uid="uid://ckv4vt0iycnvh" path="res://scene/wheel.tscn" id="1_egs24"]
 [ext_resource type="Script" uid="uid://dnwpb02tmorli" path="res://scripts/change_weight.gd" id="1_v015i"]
+[ext_resource type="Script" uid="uid://sgqxpneyhnon" path="res://scripts/BoostWeightOfSection.gd" id="3_upvnn"]
 
-[node name="ChangeWeight" type="Node2D" unique_id=199833204 node_paths=PackedStringArray("wheelObject")]
+[node name="ChangeWeight" type="Node2D" unique_id=199833204 node_paths=PackedStringArray("wheelPosition", "wheelModifier")]
 script = ExtResource("1_v015i")
-wheelObject = NodePath("Control")
-wheelRadius = 240.0
+wheelPosition = NodePath("Node2D")
+wheelRadius = 180.0
+wheelModifier = NodePath("BoostWeightOfSection")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=266763491]
 
@@ -15,6 +17,14 @@ offset_left = -150.0
 offset_top = -150.0
 offset_right = -150.0
 offset_bottom = -150.0
+scale = Vector2(1.5, 1.5)
+
+[node name="Node2D" type="Node2D" parent="." unique_id=556971274]
+
+[node name="BoostWeightOfSection" type="Node" parent="." unique_id=1465011288]
+script = ExtResource("3_upvnn")
+amount = 10.0
+metadata/_custom_type_script = "uid://sgqxpneyhnon"
 
 [connection signal="mouse_entered" from="Control" to="." method="_on_control_mouse_entered"]
 [connection signal="mouse_exited" from="Control" to="." method="_on_control_mouse_exited"]

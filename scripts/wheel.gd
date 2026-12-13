@@ -156,3 +156,30 @@ func DoubleSections():
 		AddNewSection(allSections[index].section,allSections[index].weight,allSections[index].color)
 	
 	FixWheel()
+
+func StartHighlighting():
+	$TextureRect.material.set_shader_parameter("toHighlight", true);
+
+func StopHighlighting():
+	$TextureRect.material.set_shader_parameter("toHighlight", false);
+
+func SetHighlightingAngle(angle:float):
+	$TextureRect.material.set_shader_parameter("angleToHighlight", angle);
+
+func boostSection(section:Section, amount:int) -> void:
+	for sectionInfo in allSections:
+		if(sectionInfo.section == section):
+			print("here")
+			sectionInfo.weight += amount
+	
+	FixWheel()
+
+func GetSectionByAngle(angle:float) -> Section:
+	var total:float = getTotalOfWeights();
+	var currentCount:float = 0.0
+	
+	for section_ in allSections:
+		currentCount+= section_.weight;
+		if currentCount/total > angle/(2*PI):
+			return section_.section;
+	return allSections[allSections.size()-1].section
