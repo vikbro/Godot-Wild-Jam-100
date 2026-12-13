@@ -15,12 +15,16 @@ func set_current_action(value : EnemyAction ) -> void:
 	current_action = value
 	pass
 
+func EXPLODE():
+	take_damage(10000000000000);
+
 func set_enemy_stat(value : EnemyStats) ->void:
 	stats = value.create_instance()
 	
 	if not stats.stats_changed.is_connected(update_stats):
 		stats.stats_changed.connect(update_stats)
 		stats.stats_changed.connect(update_action)
+		stats.explode.connect(EXPLODE);
 	update_enemy()
 
 	pass

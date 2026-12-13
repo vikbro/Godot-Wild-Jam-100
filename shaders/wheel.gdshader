@@ -97,7 +97,8 @@ void fragment() {
 			if(angle/(2.0*PI) <= currentCount/total)
 			{
 				COLOR = GetTexturePixel(i);
-				COLOR += colors[i]*0.1;
+				COLOR = (COLOR + colors[i]*0.6)/2.0;
+				COLOR += vec4(0,0,0,1);
 				break;
 			}
 		}

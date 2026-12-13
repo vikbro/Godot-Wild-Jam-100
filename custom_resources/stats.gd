@@ -1,15 +1,26 @@
 class_name Stats
 extends Resource
 
-signal stats_changed  
+signal stats_changed 
+signal explode 
 
 const MAX_BLOCK := 999
+const MAX_BOMBS := 10
 
 @export var max_health := 1
 @export var art : Texture
 
 var health : int : set = set_health
 var block : int : set = set_block
+var bombStacks:int : set = set_bomb_stacks
+
+func set_bomb_stacks(value:int):
+	if value>MAX_BOMBS:
+		explode.emit()
+		return
+	bombStacks = value
+	stats_changed.emit()
+	
 
 func set_health(value: int) -> void:
 	health = clampi(value,0,max_health)

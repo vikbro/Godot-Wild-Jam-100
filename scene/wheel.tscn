@@ -15,8 +15,8 @@ shader = ExtResource("4_ybp78")
 
 [sub_resource type="Gradient" id="Gradient_jvtuh"]
 interpolation_mode = 1
-offsets = PackedFloat32Array(0, 0.59143966)
-colors = PackedColorArray(0, 0, 0, 1, 1, 1, 1, 0)
+offsets = PackedFloat32Array(0, 0.3643123, 0.59143966)
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 1, 0)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_jvtuh"]
 gradient = SubResource("Gradient_jvtuh")
