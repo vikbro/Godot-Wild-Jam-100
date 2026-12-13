@@ -7,5 +7,6 @@ var strength:int
 func GetName()->String:
 	return "Damage"
 
-func Selected(strength:int, target:Stats)->void:
+func Selected(strength:int)->void:
+	Player.instance.stats.take_damage(strength)
 	pass

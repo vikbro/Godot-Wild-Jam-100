@@ -5,5 +5,5 @@ extends Section
 func GetName()->String:
 	return "Heal"
 
-func Selected(strength:int, target:Stats)->void:
-	Wheel.instance.playerStats.Heal(strength)
+func Selected(strength:int)->void:
+	Player.instance.stats.heal(strength)

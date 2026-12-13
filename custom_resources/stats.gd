@@ -20,7 +20,6 @@ func set_health(value: int) -> void:
 func set_block(value: int) -> void:
 	block = clampi(value,0,MAX_BLOCK)
 	stats_changed.emit()
-
 	pass
 
 func take_damage(damage : int) -> void:

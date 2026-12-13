@@ -63,6 +63,14 @@ vec4 GetTexturePixel(int index)
 	return color;
 }
 
+bool isOnTheEdge(float angle, float currentCount, float distance_)
+{
+	float difference = angle-currentCount;
+	difference = abs(difference);
+	
+	return difference<(0.001)/distance_;
+}
+
 void fragment() {
 	float total = 0.0;
 	for(int i = 0; i<numberOfSegments; i++)
@@ -81,6 +89,11 @@ void fragment() {
 		for(int i = 0; i<numberOfSegments; i++)
 		{
 			currentCount+= weights[i];
+			if(isOnTheEdge(angle/(2.0*PI),currentCount/total, length(directionVector)))
+			{
+				COLOR = vec4(0,0,0,1);
+				break;
+			}
 			if(angle/(2.0*PI) <= currentCount/total)
 			{
 				COLOR = GetTexturePixel(i);

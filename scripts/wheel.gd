@@ -6,15 +6,21 @@ class SectionToWeight:
 	var section:Section
 	var weight:float
 	var color:Color
+	var strength:int
 	
 	var label:Label
 	
 	func _init(section_:Section, weight_:float, color_:Color,strength_:int = 10):
+		strength = strength_
 		section = section_
 		weight = weight_
 		color = color_
+	
+	func clone() -> SectionToWeight:
+		var newSection : SectionToWeight = SectionToWeight.new(section.duplicate(), weight, color, strength)
+		newSection.label = null;
+		return newSection
 
-var allSections:Array[SectionToWeight]
 var rng = RandomNumberGenerator.new()
 var currentRotation = 0
 
@@ -30,6 +36,10 @@ var acceleration
 var timeToSpinFor:float
 
 var canSpin = true;
+
+var allSections:Array[Wheel.SectionToWeight] : get = getSections
+func getSections() -> Array[Wheel.SectionToWeight]:
+	return Player.instance.allSections
 
 func NormalizeSections() -> void:
 	var total = 0
@@ -78,27 +88,27 @@ func NormalizeAndFindSection() ->SectionToWeight:
 	while currentRotation>360:
 		currentRotation-=360.
 	targetOrientation = currentRotation
-	rotation_degrees = currentRotation
+	rotation_degrees = -currentRotation
 	
 	var total:float = getTotalOfWeights()
 	var sum:float = 0.
 	for section in allSections:
 		sum += section.weight
-		if sum/total<currentRotation/360.:
+		if sum/total>currentRotation/360.:
 			return section
 	return allSections[allSections.size() - 1]
 
 
 func _physics_process(delta: float) -> void:
 	if currentSpeed > 0:
-		rotation_degrees += currentSpeed*delta
+		rotation_degrees -= currentSpeed*delta
 		currentRotation+=currentSpeed*delta
 		currentSpeed += acceleration*delta
 		
 		if currentSpeed<1:
 			var section:SectionToWeight = NormalizeAndFindSection()
 			canSpin = true;
-			section.section.Selected(section.weight, null)
+			section.section.Selected(section.strength)
 
 func CalculateAcceleration() ->float:
 	return -maxSpeed/timeToSpinFor
@@ -138,4 +148,11 @@ func _ready() -> void:
 	instance = self
 	
 	$TextureRect.material.set_shader_parameter("screenSize", get_window().size);
-	print(get_viewport_rect().size)
+
+func DoubleSections():
+	var sectionsToCopy = allSections.size()
+	
+	for index:int in range(sectionsToCopy):
+		AddNewSection(allSections[index].section,allSections[index].weight,allSections[index].color)
+	
+	FixWheel()

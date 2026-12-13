@@ -21,6 +21,19 @@ func get_action() -> EnemyAction:
 	return get_chance_based_action()
 	pass
 
+func peek_first_conditional_action() -> EnemyAction:
+	var action: EnemyAction
+	
+	for child in get_children():
+		action = child as EnemyAction
+		if not action or action.type != EnemyAction.Type.CONDITIONAL:
+			continue
+		
+		if action.is_performable():
+			return action
+		
+	return null
+
 func get_first_conditional_action() -> EnemyAction:
 	var action: EnemyAction
 	
@@ -64,7 +77,9 @@ func _set_enemy(value: Enemy) -> void:
 	enemy = value
 
 #	Sets the target enemy to all actions (like Card UI)
+	print(enemy)
 	for action in get_children():
+		print(action)
 		action.enemy = enemy
 		
 	pass
@@ -76,4 +91,13 @@ func _set_target(value : Node2D) -> void:
 	for action in get_children():
 		action.target = target
 		
+	pass
+
+func peek_next_action() -> EnemyAction:
+#	Conditional actions always have priority over chance based
+	var action := peek_first_conditional_action()
+	if action:
+		return action
+	
+	return get_chance_based_action()
 	pass
