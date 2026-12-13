@@ -68,7 +68,7 @@ func update_action() -> void:
 		return
 	
 	if not current_action:
-		current_action = enemy_action_picker.get_action()
+		current_action = enemy_action_picker.peek_next_action()
 		return
 	
 	var new_conditional_action := enemy_action_picker.get_first_conditional_action()

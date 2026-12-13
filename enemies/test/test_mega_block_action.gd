@@ -5,13 +5,11 @@ extends EnemyAction
 
 var already_used := false
 
-
 func is_performable() -> bool:
 	if not enemy or already_used:
 		return false
 	
 	var is_low := enemy.stats.health <= hp_threshold
-	already_used = is_low
 	
 	return is_low
 
@@ -19,9 +17,10 @@ func perform_action() -> void:
 	if not enemy or already_used:
 		return
 	
+	already_used = true;
 	var block_effect := BlockEffect.new()
 	block_effect.amount = block
-	block_effect.effect([enemy])
+	block_effect.execute([enemy])
 	
 #	Delay for enemy actions -> Player can see better
 	get_tree().create_timer(0.6,false).timeout.connect(

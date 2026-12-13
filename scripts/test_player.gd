@@ -1,5 +1,5 @@
 extends Area2D
-class_name Player
+#class_name Player
 
 const ARROW_OFFSET := 5
 @export var stats: Stats : set = set_stat

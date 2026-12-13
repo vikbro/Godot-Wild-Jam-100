@@ -32,6 +32,10 @@ folder_colors={
 "res://enemies/": "red"
 }
 
+[global_group]
+
+player="vik kaza"
+
 [gui]
 
 common/auto_focus_strategy=1
