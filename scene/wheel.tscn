@@ -4,8 +4,10 @@
 [ext_resource type="Shader" uid="uid://doscmi5hsxyyr" path="res://shaders/wheel.gdshader" id="2_awlun"]
 [ext_resource type="Shader" uid="uid://cpkgbbbmio0e3" path="res://shaders/test.gdshader" id="2_crmlf"]
 [ext_resource type="Texture2D" uid="uid://bjsht7jlnnfwr" path="res://icon.svg" id="3_f4ili"]
-[ext_resource type="Texture2D" uid="uid://jujhockt7lg4" path="res://sprites/arrow.png" id="4_ar12k"]
 [ext_resource type="Shader" uid="uid://blmf6h8hfu3pj" path="res://shaders/test1.gdshader" id="4_ybp78"]
+[ext_resource type="Texture2D" uid="uid://ddcc8e6u3abuk" path="res://sprites/tiled_textures/tiled_texture_1.png" id="6_p1poq"]
+[ext_resource type="Texture2D" uid="uid://jsat7vod102t" path="res://sprites/tiled_textures/tiled_texture_2.png" id="7_ph75b"]
+[ext_resource type="Texture2D" uid="uid://knwjcuvr3n2d" path="res://sprites/tiled_textures/tiled_texture_3.png" id="8_j235c"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_f4ili"]
 shader = ExtResource("2_crmlf")
@@ -28,11 +30,11 @@ shader = ExtResource("2_awlun")
 shader_parameter/rect_size = Vector2(300, 300)
 shader_parameter/use_my_uv = true
 shader_parameter/screenSize = Vector2(3743, 1802)
-shader_parameter/texture1 = ExtResource("3_f4ili")
-shader_parameter/texture2 = ExtResource("4_ar12k")
-shader_parameter/texture3 = ExtResource("3_f4ili")
-shader_parameter/texture4 = ExtResource("4_ar12k")
-shader_parameter/texture5 = ExtResource("3_f4ili")
+shader_parameter/texture1 = ExtResource("6_p1poq")
+shader_parameter/texture2 = ExtResource("7_ph75b")
+shader_parameter/texture3 = ExtResource("8_j235c")
+shader_parameter/texture4 = ExtResource("6_p1poq")
+shader_parameter/texture5 = ExtResource("8_j235c")
 shader_parameter/colors = PackedVector4Array(0, 1, 0, 1, 1, 0, 0, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/weights = PackedFloat32Array(20, 80, 50, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/numberOfSegments = 3
