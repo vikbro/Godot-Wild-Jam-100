@@ -1,5 +1,9 @@
 extends Node
 
+
+signal target_aim_started(target_from: Area2D)
+signal target_aim_ended(target_to:Area2D)
+
 #Player related events
 signal player_turn_ended
 

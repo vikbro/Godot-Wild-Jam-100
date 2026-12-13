@@ -96,3 +96,9 @@ func _on_area_exited(_area: Area2D) -> void:
 	arrow.hide()
 	
 	pass # Replace with function body.
+
+func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
+	if event is InputEventMouseButton \
+			and event.button_index == MOUSE_BUTTON_LEFT \
+			and event.pressed:
+		Events.target_aim_ended.emit(self)
