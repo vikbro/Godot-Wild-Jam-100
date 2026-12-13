@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://kf7s4ais4ng1"]
 
 [ext_resource type="PackedScene" uid="uid://dj0r2dc3t4kys" path="res://scene/Enemy/enemy.tscn" id="1_ffp3s"]
+[ext_resource type="PackedScene" uid="uid://6ddshi4w6tk1" path="res://scene/selector/TargetSelector.tscn" id="1_p56j5"]
 [ext_resource type="Script" uid="uid://boajwwxr6asvc" path="res://scene/Enemy/enemy_handler.gd" id="1_soyo5"]
 [ext_resource type="Script" uid="uid://oki8pq2fx8ox" path="res://scripts/temp_enemy_attack.gd" id="3_soyo5"]
 [ext_resource type="Texture2D" uid="uid://bjsht7jlnnfwr" path="res://icon.svg" id="4_0okv5"]
@@ -12,6 +13,8 @@
 size = Vector2(228, 72)
 
 [node name="Battle" type="Node2D" unique_id=843640977]
+
+[node name="TargetSelector" parent="." unique_id=739675848 instance=ExtResource("1_p56j5")]
 
 [node name="EnemyHandler" type="Node2D" parent="." unique_id=298884696]
 position = Vector2(904, 251)
@@ -44,3 +47,4 @@ shape = SubResource("RectangleShape2D_ebedk")
 [node name="StatsUI" parent="Area2D" unique_id=1587803257 instance=ExtResource("7_ougy3")]
 
 [connection signal="pressed" from="EnemyAttack" to="EnemyAttack" method="_on_pressed"]
+[connection signal="input_event" from="Area2D" to="Area2D" method="_on_input_event"]

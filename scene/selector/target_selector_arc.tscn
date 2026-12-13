@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://peua2mdvsbue"]
+
+[sub_resource type="Curve" id="Curve_u1gn1"]
+_limits = [0.2, 4.0, 0.0, 1.0]
+_data = [Vector2(0, 0.2), 0.0, 0.0, 0, 0, Vector2(0.8195652, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.2), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[node name="TargetSelectorArc" type="Line2D" unique_id=1430674470]
+width_curve = SubResource("Curve_u1gn1")

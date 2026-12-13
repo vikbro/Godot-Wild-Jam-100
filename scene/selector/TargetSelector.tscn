@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://6ddshi4w6tk1"]
+
+[ext_resource type="PackedScene" uid="uid://peua2mdvsbue" path="res://scene/selector/target_selector_arc.tscn" id="1_1rq4v"]
+[ext_resource type="Script" uid="uid://cok8ckkpypkqi" path="res://scripts/target_selector.gd" id="1_t2ccr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lfmmv"]
+
+[node name="TargetSelector" type="Node2D" unique_id=739675848]
+script = ExtResource("1_t2ccr")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1935406263]
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=998149313]
+shape = SubResource("RectangleShape2D_lfmmv")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1598878076]
+layer = 2
+
+[node name="TargetSelectorArc" parent="CanvasLayer" unique_id=1430674470 instance=ExtResource("1_1rq4v")]
+points = PackedVector2Array(-65, -21)
