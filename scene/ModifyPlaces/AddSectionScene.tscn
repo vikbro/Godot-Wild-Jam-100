@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://xjji5odjeuh7"]
+
+[ext_resource type="Script" uid="uid://icdbx1k02svp" path="res://scripts/AddSectionScene.gd" id="1_cx87f"]
+[ext_resource type="PackedScene" uid="uid://ckv4vt0iycnvh" path="res://scene/wheel.tscn" id="1_hqatb"]
+[ext_resource type="PackedScene" uid="uid://7ojt8xc5s824" path="res://scene/SectionDisplay.tscn" id="3_anayd"]
+
+[node name="AddSectionScene" type="Node2D" unique_id=241000573 node_paths=PackedStringArray("displays")]
+script = ExtResource("1_cx87f")
+displays = [NodePath("SectionDisplay"), NodePath("SectionDisplay2"), NodePath("SectionDisplay3")]
+
+[node name="Control" parent="." unique_id=285697308 instance=ExtResource("1_hqatb")]
+offset_left = 158.0
+offset_top = 2.0
+offset_right = 158.0
+offset_bottom = 2.0
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1715711620]
+
+[node name="SectionDisplay" parent="." unique_id=1065506027 instance=ExtResource("3_anayd")]
+position = Vector2(100, -147)
+scale = Vector2(0.75, 0.75)
+
+[node name="SectionDisplay2" parent="." unique_id=274153770 instance=ExtResource("3_anayd")]
+position = Vector2(-140, -149)
+scale = Vector2(0.75, 0.75)
+
+[node name="SectionDisplay3" parent="." unique_id=711165386 instance=ExtResource("3_anayd")]
+position = Vector2(-398, -148)
+scale = Vector2(0.75, 0.75)

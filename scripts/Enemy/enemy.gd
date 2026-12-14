@@ -102,3 +102,16 @@ func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> voi
 			and event.button_index == MOUSE_BUTTON_LEFT \
 			and event.pressed:
 		Events.target_aim_ended.emit(self)
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("mouse_click") and mouseOnTop:
+		Events.enemy_clicked.emit(self)
+
+var mouseOnTop:bool = false;
+
+func _on_mouse_entered() -> void:
+	mouseOnTop = true;
+
+
+func _on_mouse_exited() -> void:
+	mouseOnTop = false;

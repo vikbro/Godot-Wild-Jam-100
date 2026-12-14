@@ -27,6 +27,8 @@ fill_from = Vector2(0.5, 0.5)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_4aemu"]
 shader = ExtResource("2_awlun")
+shader_parameter/angleToHighlight = 0.0
+shader_parameter/toHighlight = false
 shader_parameter/rect_size = Vector2(300, 300)
 shader_parameter/use_my_uv = true
 shader_parameter/screenSize = Vector2(3743, 1802)
@@ -52,6 +54,7 @@ pivot_offset = Vector2(150, 150)
 script = ExtResource("1_jvtuh")
 maxSpeed = 900.0
 startingLabel = NodePath("Label")
+textures = Array[Texture2D]([ExtResource("6_p1poq"), ExtResource("7_ph75b"), ExtResource("8_j235c"), ExtResource("6_p1poq"), ExtResource("8_j235c")])
 
 [node name="TextureRect2" type="TextureRect" parent="." unique_id=513586677]
 visible = false

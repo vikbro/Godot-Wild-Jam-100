@@ -5,7 +5,9 @@ extends Section
 var strength:int
 
 func GetName()->String:
-	return "Damage all"
+	return "Slash"
 
 func Selected(strength:int)->void:
-	pass
+	var enemies = get_tree().get_nodes_in_group("enemies")
+	for enemy : Enemy in enemies:
+		enemy.take_damage(strength)

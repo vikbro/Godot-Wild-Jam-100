@@ -27,6 +27,8 @@ var currentRotation = 0
 @export var maxSpeed:float
 @export var startingLabel:Label
 
+@export var textures:Array[Texture2D]
+
 static var instance:Wheel
 
 var targetOrientation:float;
@@ -79,8 +81,8 @@ func FixWheel():
 	$TextureRect.material.set_shader_parameter("colors", colors);
 	pass
 
-func AddNewSection(section:Section, weight:float, color:Color) -> void:
-	allSections.append(SectionToWeight.new(section,weight,color))
+func AddNewSection(section:Section, weight:float, color:Color, strength:int = 10) -> void:
+	allSections.append(SectionToWeight.new(section,weight,color, strength))
 	#NormalizeSections()
 	FixWheel()
 
@@ -106,6 +108,7 @@ func _physics_process(delta: float) -> void:
 		currentSpeed += acceleration*delta
 		
 		if currentSpeed<1:
+			currentSpeed=0
 			var section:SectionToWeight = NormalizeAndFindSection()
 			canSpin = true;
 			section.section.Selected(section.strength)
@@ -148,14 +151,14 @@ func _ready() -> void:
 	instance = self
 	
 	$TextureRect.material.set_shader_parameter("screenSize", get_window().size);
+	FixWheel()
 
 func DoubleSections():
 	var sectionsToCopy = allSections.size()
 	
 	for index:int in range(sectionsToCopy):
-		AddNewSection(allSections[index].section,allSections[index].weight,allSections[index].color)
+		AddNewSection(allSections[index].section,allSections[index].weight,allSections[index].color,10)
 	
-	FixWheel()
 
 func StartHighlighting():
 	$TextureRect.material.set_shader_parameter("toHighlight", true);
@@ -183,3 +186,9 @@ func GetSectionByAngle(angle:float) -> Section:
 		if currentCount/total > angle/(2*PI):
 			return section_.section;
 	return allSections[allSections.size()-1].section
+
+func size()->int:
+	return allSections.size();
+
+func getNextTexture():
+	return textures[size()%5]

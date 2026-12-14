@@ -8,13 +8,11 @@ func _ready() -> void:
 	Wheel.instance.position = Vector2(-500,20)
 	
 	var heal:Section = Heal.new();
-	var dmg:Section = DamageSelf.new();
-	var split:Section = Split.new();
+	var dmgAll:Section = DealDamage.new();
 	
-	Wheel.instance.AddNewSection(dmg, 100, Color.BLUE)
-	Wheel.instance.AddNewSection(split, 150, Color.RED)
-	Wheel.instance.AddNewSection(heal, 150, Color.GREEN)
-	Wheel.instance.AddNewSection(split, 150, Color.PURPLE)
+	Player.instance.add_child(dmgAll)
+	
+	Wheel.instance.AddNewSection(dmgAll, 1, Color.BLUE)
 	
 	Wheel.instance.Spin()
 
