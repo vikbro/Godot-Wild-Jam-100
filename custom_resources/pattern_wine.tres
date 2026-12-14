@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" uid="uid://j4sv8ei74vv5" path="res://shaders/world_pattern.gdshader" id="shader"]
+[ext_resource type="Texture2D" uid="uid://knwjcuvr3n2d" path="res://sprites/tiled_textures/tiled_texture_3.png" id="tex"]
+
+[resource]
+shader = ExtResource("shader")
+shader_parameter/pattern = ExtResource("tex")
+shader_parameter/tile_size = 420.0
+shader_parameter/offset = Vector2(0, 0)

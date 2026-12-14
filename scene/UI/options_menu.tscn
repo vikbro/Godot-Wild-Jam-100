@@ -1,0 +1,175 @@
+[gd_scene format=3 uid="uid://ctevdobgdh0r5"]
+
+[ext_resource type="Shader" uid="uid://bjccqardig00g" path="res://shaders/arc_text.gdshader" id="arc_shader"]
+[ext_resource type="PackedScene" uid="uid://dwly352raq802" path="res://scene/UI/background.tscn" id="background"]
+[ext_resource type="PackedScene" uid="uid://c4qfaxxdp2ncy" path="res://scene/UI/spin_dial.tscn" id="dial"]
+[ext_resource type="Script" uid="uid://o1qft1ybyou8" path="res://scripts/UI/juicy_button.gd" id="juicy"]
+[ext_resource type="Script" uid="uid://ch3w8fiken031" path="res://scripts/UI/options_menu.gd" id="options"]
+[ext_resource type="Material" uid="uid://bwhg02tnwa88l" path="res://custom_resources/pattern_olive.tres" id="pattern_olive"]
+[ext_resource type="Material" path="res://custom_resources/pattern_wine.tres" id="pattern_wine"]
+[ext_resource type="Texture2D" uid="uid://jsat7vod102t" path="res://sprites/tiled_textures/tiled_texture_2.png" id="tex_rust"]
+
+[sub_resource type="Gradient" id="Gradient_vignette"]
+offsets = PackedFloat32Array(0.35, 1)
+colors = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 0.65)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_vignette"]
+gradient = SubResource("Gradient_vignette")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1.05, 0.5)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_arc"]
+shader = ExtResource("arc_shader")
+shader_parameter/radius = 520.0
+shader_parameter/center_x = 600.0
+
+[node name="OptionsMenu" type="Control" unique_id=976507506]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("options")
+
+[node name="Background" parent="." unique_id=581554264 instance=ExtResource("background")]
+self_modulate = Color(0.45, 0.45, 0.45, 1)
+layout_mode = 1
+texture = ExtResource("tex_rust")
+
+[node name="Vignette" type="TextureRect" parent="." unique_id=1325907708]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_vignette")
+expand_mode = 1
+
+[node name="Title" type="RichTextLabel" parent="." unique_id=235583094]
+material = SubResource("ShaderMaterial_arc")
+clip_contents = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -600.0
+offset_top = 50.0
+offset_right = 600.0
+offset_bottom = 260.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.953, 0.863, 0.627, 1)
+theme_override_colors/font_outline_color = Color(0.165, 0.094, 0.125, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.35)
+theme_override_constants/shadow_outline_size = 16
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 8
+theme_override_constants/outline_size = 16
+theme_override_font_sizes/normal_font_size = 84
+bbcode_enabled = true
+text = "[center][wave amp=50.0 freq=2.0]OPTIONS[/wave][/center]"
+scroll_active = false
+autowrap_mode = 0
+
+[node name="Dials" type="HBoxContainer" parent="." unique_id=162214556]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -130.0
+offset_bottom = 170.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 60
+alignment = 1
+
+[node name="MasterDial" parent="Dials" unique_id=1493073347 instance=ExtResource("dial")]
+layout_mode = 2
+focus_neighbor_bottom = NodePath("../../BackButton")
+focus_next = NodePath("../MusicDial")
+focus_previous = NodePath("../SfxDial")
+
+[node name="MusicDial" parent="Dials" unique_id=1402099026 instance=ExtResource("dial")]
+layout_mode = 2
+focus_neighbor_bottom = NodePath("../../BackButton")
+focus_next = NodePath("../SfxDial")
+focus_previous = NodePath("../MasterDial")
+
+[node name="Knob" parent="Dials/MusicDial" index="2" unique_id=1396146086]
+material = ExtResource("pattern_olive")
+
+[node name="NameLabel" parent="Dials/MusicDial" index="4" unique_id=146328386]
+text = "MUSIC"
+
+[node name="SfxDial" parent="Dials" unique_id=221105218 instance=ExtResource("dial")]
+layout_mode = 2
+focus_neighbor_bottom = NodePath("../../BackButton")
+focus_next = NodePath("../MasterDial")
+focus_previous = NodePath("../MusicDial")
+
+[node name="Knob" parent="Dials/SfxDial" index="2" unique_id=1396146086]
+material = ExtResource("pattern_wine")
+
+[node name="NameLabel" parent="Dials/SfxDial" index="4" unique_id=146328386]
+text = "SFX"
+
+[node name="Hint" type="Label" parent="." unique_id=795388623]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = 180.0
+offset_bottom = 210.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0.93, 0.8, 0.8)
+theme_override_colors/font_outline_color = Color(0.165, 0.094, 0.125, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 20
+text = "Spin a dial clockwise to turn it up, anticlockwise to turn it down  ·  wheel or ← → also work"
+horizontal_alignment = 1
+
+[node name="BackButton" type="Button" parent="." unique_id=990660837]
+material = ExtResource("pattern_wine")
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -130.0
+offset_top = -124.0
+offset_right = 130.0
+offset_bottom = -44.0
+grow_horizontal = 2
+grow_vertical = 0
+pivot_offset = Vector2(130, 40)
+focus_neighbor_top = NodePath("../Dials/MusicDial")
+mouse_default_cursor_shape = 2
+theme_type_variation = &"PatternButton"
+script = ExtResource("juicy")
+pop_in_delay = 0.6
+
+[node name="Label" type="Label" parent="BackButton" unique_id=461047186]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"ButtonLabelSmall"
+text = "BACK"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="BackButton" to="." method="_on_back_pressed"]
+
+[editable path="Dials/MasterDial"]
+[editable path="Dials/MusicDial"]
+[editable path="Dials/SfxDial"]
