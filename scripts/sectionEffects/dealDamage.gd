@@ -7,5 +7,5 @@ func GetName()->String:
 
 func Selected(strength:int)->void:
 	var enemy:Enemy = await ChooseTarget();
-	enemy.stats.take_damage(strength);
+	enemy.take_damage(strength);
 	pass
