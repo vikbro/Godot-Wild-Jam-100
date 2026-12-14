@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://c63aitqd81bxl"]
+
+[ext_resource type="Script" uid="uid://umpom2xkh13g" path="res://globals/transition.gd" id="1_script"]
+[ext_resource type="Shader" path="res://shaders/circle_transition.gdshader" id="2_shader"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_circle"]
+shader = ExtResource("2_shader")
+shader_parameter/progress = 0.0
+shader_parameter/color = Color(0.16, 0.12, 0.15, 1)
+shader_parameter/ring_color = Color(0.95, 0.8, 0.52, 1)
+shader_parameter/ring_width = 8.0
+shader_parameter/center = Vector2(0.5, 0.5)
+shader_parameter/softness = 1.5
+
+[node name="Transition" type="CanvasLayer"]
+process_mode = 3
+layer = 100
+script = ExtResource("1_script")
+
+[node name="Circle" type="ColorRect" parent="."]
+visible = false
+material = SubResource("ShaderMaterial_circle")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
