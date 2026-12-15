@@ -8,5 +8,7 @@ func GetName()->String:
 func Selected(strength:int)->void:
 	pass
 
-func ChooseTarget():
-	pass
+func ChooseTarget() -> Enemy:
+	var enemy:Enemy = await Events.enemy_clicked
+	print(enemy)
+	return enemy

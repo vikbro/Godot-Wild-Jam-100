@@ -4,6 +4,9 @@
 [ext_resource type="Script" uid="uid://orlq4pq0utg8" path="res://scripts/GameManager.gd" id="1_e7hha"]
 [ext_resource type="Texture2D" uid="uid://bxqib5ehirh8g" path="res://sprites/arrow_new.png" id="2_t585p"]
 [ext_resource type="Script" uid="uid://210qrb3v8l14" path="res://scripts/healthBar.gd" id="4_vg7sv"]
+[ext_resource type="Script" uid="uid://boajwwxr6asvc" path="res://scene/Enemy/enemy_handler.gd" id="5_ripxc"]
+[ext_resource type="PackedScene" uid="uid://dj0r2dc3t4kys" path="res://scene/Enemy/enemy.tscn" id="6_1qeit"]
+[ext_resource type="PackedScene" uid="uid://6ddshi4w6tk1" path="res://scene/selector/TargetSelector.tscn" id="7_0qanc"]
 
 [sub_resource type="Gradient" id="Gradient_t585p"]
 interpolation_mode = 1
@@ -89,5 +92,15 @@ offset_left = -500.0
 offset_top = 20.0
 offset_right = -500.0
 offset_bottom = 20.0
+
+[node name="EnemyHandler" type="Node2D" parent="." unique_id=1916179975]
+position = Vector2(904, 251)
+script = ExtResource("5_ripxc")
+
+[node name="Enemy" parent="EnemyHandler" unique_id=493774986 instance=ExtResource("6_1qeit")]
+position = Vector2(-674, -448)
+
+[node name="TargetSelector" parent="." unique_id=739675848 instance=ExtResource("7_0qanc")]
+position = Vector2(904, 251)
 
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
