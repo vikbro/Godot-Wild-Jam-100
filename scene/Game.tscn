@@ -8,6 +8,8 @@
 [ext_resource type="Script" uid="uid://boajwwxr6asvc" path="res://scene/Enemy/enemy_handler.gd" id="5_ripxc"]
 [ext_resource type="PackedScene" uid="uid://dj0r2dc3t4kys" path="res://scene/Enemy/enemy.tscn" id="6_1qeit"]
 [ext_resource type="PackedScene" uid="uid://6ddshi4w6tk1" path="res://scene/selector/TargetSelector.tscn" id="7_0qanc"]
+[ext_resource type="Resource" uid="uid://cn5c8kn05hr0f" path="res://enemies/taxman/taxman_enemy.tres" id="8_f6bub"]
+[ext_resource type="Resource" uid="uid://b0gs0e4alxswg" path="res://enemies/police_officer/police_enemy.tres" id="9_r3aus"]
 
 [sub_resource type="Gradient" id="Gradient_t585p"]
 interpolation_mode = 1
@@ -101,8 +103,14 @@ position = Vector2(904, 251)
 script = ExtResource("5_ripxc")
 
 [node name="Enemy" parent="EnemyHandler" unique_id=493774986 instance=ExtResource("6_1qeit")]
+position = Vector2(-527, -293)
+scale = Vector2(0.6, 0.6)
+stats = ExtResource("8_f6bub")
+
+[node name="Enemy2" parent="EnemyHandler" unique_id=1210886542 instance=ExtResource("6_1qeit")]
 position = Vector2(-674, -448)
 scale = Vector2(0.6, 0.6)
+stats = ExtResource("9_r3aus")
 
 [node name="TargetSelector" parent="." unique_id=739675848 instance=ExtResource("7_0qanc")]
 position = Vector2(904, 251)

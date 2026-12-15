@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EnemyStats" format=3 uid="uid://b0gs0e4alxswg"]
+
+[ext_resource type="Script" uid="uid://da3u6107w3pen" path="res://custom_resources/enemy_stats.gd" id="1_apldt"]
+[ext_resource type="Texture2D" uid="uid://0ge8m48uqj8g" path="res://sprites/police_officer/police_art.png" id="1_xy2hp"]
+[ext_resource type="PackedScene" uid="uid://dv4vnndkknn5s" path="res://enemies/test/test_enemy_ai.tscn" id="1_xyvx0"]
+[ext_resource type="Texture2D" uid="uid://ckdtapwev8ssf" path="res://sprites/police_officer/police_silhoutte.png" id="3_suc6n"]
+[ext_resource type="Material" path="res://custom_resources/pattern_wine.tres" id="5_cunc2"]
+
+[resource]
+script = ExtResource("1_apldt")
+enemy_name = "POLICE"
+silhouette = ExtResource("3_suc6n")
+silhouette_material = ExtResource("5_cunc2")
+character_art = ExtResource("1_xy2hp")
+ai = ExtResource("1_xyvx0")
+max_health = 10
+metadata/_custom_type_script = "uid://da3u6107w3pen"

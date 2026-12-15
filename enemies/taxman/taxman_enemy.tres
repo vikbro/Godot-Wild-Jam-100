@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EnemyStats" format=3 uid="uid://cn5c8kn05hr0f"]
+
+[ext_resource type="Texture2D" uid="uid://dfd7l5bxnmpbn" path="res://sprites/taxman/fedora.png" id="1_03inb"]
+[ext_resource type="PackedScene" uid="uid://dv4vnndkknn5s" path="res://enemies/test/test_enemy_ai.tscn" id="1_doqhc"]
+[ext_resource type="Script" uid="uid://da3u6107w3pen" path="res://custom_resources/enemy_stats.gd" id="1_kujff"]
+[ext_resource type="Texture2D" uid="uid://yq6wi18oqrhq" path="res://sprites/taxman/taxman_silhouette.png" id="3_jhqob"]
+[ext_resource type="Material" uid="uid://bwhg02tnwa88l" path="res://custom_resources/pattern_olive.tres" id="5_b2je4"]
+
+[resource]
+script = ExtResource("1_kujff")
+enemy_name = "TAXMAN"
+silhouette = ExtResource("3_jhqob")
+silhouette_material = ExtResource("5_b2je4")
+character_art = ExtResource("1_03inb")
+ai = ExtResource("1_doqhc")
+max_health = 15
+metadata/_custom_type_script = "uid://da3u6107w3pen"
