@@ -4,7 +4,10 @@ class_name Enemy
 const ARROW_OFFSET := 5
 @export var stats: EnemyStats : set = set_enemy_stat
 
-@onready var sprite_2d: Sprite2D = $Sprite2D
+@onready var animation_node: Node = $AnimationNode
+
+@onready var silhoutte: Sprite2D = $Silhoutte
+@onready var character_art: Sprite2D = $CharacterArt
 @onready var arrow: Sprite2D = $Arrow
 @onready var stats_ui: StatsUI = $StatsUI
 
@@ -54,8 +57,8 @@ func update_enemy() -> void:
 	if not is_inside_tree():
 		await ready
 	
-	sprite_2d.texture = stats.art
-	arrow.position = Vector2.UP * (sprite_2d.get_rect().size.y / 2 + ARROW_OFFSET)
+	silhoutte.texture = stats.art
+	arrow.position = Vector2.UP * (silhoutte.get_rect().size.y / 2 + ARROW_OFFSET)
 	setup_ai()
 	update_stats()
 

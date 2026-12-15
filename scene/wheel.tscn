@@ -51,6 +51,7 @@ offset_bottom = -348.0
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(150, 150)
+tooltip_text = "AKO CHETESH TOVA ..."
 script = ExtResource("1_jvtuh")
 maxSpeed = 900.0
 startingLabel = NodePath("Label")
