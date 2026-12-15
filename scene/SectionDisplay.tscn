@@ -19,6 +19,9 @@ offset_left = -162.0
 offset_top = -180.0
 offset_right = 162.0
 offset_bottom = 179.0
+pivot_offset = Vector2(616, 493)
+tooltip_text = "HAHAHAHAHA HIHIHIHIHIH THIS IS BUG
+"
 texture = ExtResource("2_d00d3")
 
 [node name="Label" type="Label" parent="." unique_id=753158382]

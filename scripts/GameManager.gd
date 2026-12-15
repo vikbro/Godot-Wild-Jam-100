@@ -8,6 +8,7 @@ func _ready() -> void:
 	Wheel.instance.position = Vector2(-500,20)
 	
 	var heal:Section = Heal.new();
+	
 	var dmgAll:Section = DealDamage.new();
 	var split:Section = Split.new();
 	
