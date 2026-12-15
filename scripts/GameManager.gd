@@ -9,10 +9,14 @@ func _ready() -> void:
 	
 	var heal:Section = Heal.new();
 	var dmgAll:Section = DealDamage.new();
+	var split:Section = Split.new();
 	
 	Player.instance.add_child(dmgAll)
+	Player.instance.add_child(heal)
 	
 	Wheel.instance.AddNewSection(dmgAll, 1, Color.BLUE)
+	Wheel.instance.AddNewSection(heal, 1, Color.RED)
+	Wheel.instance.AddNewSection(split, 1, Color.PURPLE)
 	
 	Wheel.instance.Spin()
 

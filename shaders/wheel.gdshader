@@ -102,9 +102,10 @@ void fragment() {
 		highlightIndex = findIndex(total);
 	}
 	
-	if(COLOR == vec4(0,0,0,1))
+	vec2 center = vec2(0.5,0.5);
+	
+	if(distance(center,UV)<0.5)
 	{
-		vec2 center = vec2(0.5,0.5);
 		vec2 directionVector = UV-center;
 		float angle = atan(directionVector.y, directionVector.x);
 		angle += PI;
@@ -134,6 +135,10 @@ void fragment() {
 		{
 			COLOR=vec4(1,1,1,1);
 		}
+	}
+	else
+	{
+		COLOR=vec4(0,0,0,0);
 	}
 }
 

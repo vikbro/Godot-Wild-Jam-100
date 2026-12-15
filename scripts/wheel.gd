@@ -172,7 +172,6 @@ func SetHighlightingAngle(angle:float):
 func boostSection(section:Section, amount:int) -> void:
 	for sectionInfo in allSections:
 		if(sectionInfo.section == section):
-			print("here")
 			sectionInfo.weight += amount
 	
 	FixWheel()

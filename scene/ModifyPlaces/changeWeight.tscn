@@ -10,8 +10,6 @@ wheelPosition = NodePath("Node2D")
 wheelRadius = 180.0
 wheelModifier = NodePath("BoostWeightOfSection")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=266763491]
-
 [node name="Control" parent="." unique_id=285697308 instance=ExtResource("1_egs24")]
 offset_left = -150.0
 offset_top = -150.0

@@ -1,9 +1,12 @@
+class_name modyfyingMenu
+
 extends Node2D
 
 var trackMouse:bool;
 @export var wheelPosition:Node2D
 @export var wheelRadius:float
 @export var wheelModifier:WheelModifier
+@export var shouldWork:bool
 var angle:float
 
 func _input(event: InputEvent) -> void:
@@ -28,8 +31,8 @@ func _on_control_mouse_exited() -> void:
 var isGlowing:bool = false;
 
 func _physics_process(delta: float) -> void:
-	if trackMouse:
-		var mouse_position := get_global_mouse_position()
+	if trackMouse and shouldWork:
+		var mouse_position := get_local_mouse_position()
 		
 		var difference:Vector2 = mouse_position-wheelPosition.position;
 		
