@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="BattleInfo" format=3 uid="uid://ysi45qgophl4"]
+
+[ext_resource type="Script" uid="uid://da3u6107w3pen" path="res://custom_resources/enemy_stats.gd" id="1_r1wqr"]
+[ext_resource type="Script" uid="uid://b2ntx3pdovo56" path="res://scene/battleInfo/battleInfo.gd" id="2_taro1"]
+
+[resource]
+script = ExtResource("2_taro1")
+metadata/_custom_type_script = "uid://b2ntx3pdovo56"

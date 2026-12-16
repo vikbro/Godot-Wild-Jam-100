@@ -42,9 +42,10 @@ numberOfOption = 3
 disabledCross = ExtResource("6_ra4kj")
 
 [node name="ChangeWeight" parent="." unique_id=199833204 instance=ExtResource("3_031so")]
+wheelRadius = 250.0
 
 [node name="AddSectionScene" parent="." unique_id=241000573 instance=ExtResource("5_534iy")]
-position = Vector2(680, 3)
+position = Vector2(3100, 0)
 
 [node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=1329903736]
 texture_filter = 1
@@ -60,3 +61,11 @@ script = ExtResource("5_ra4kj")
 
 [node name="newSectionPosition" type="Node2D" parent="." unique_id=767125091]
 position = Vector2(460, 0)
+
+[node name="BattleSection" type="VBoxContainer" parent="." unique_id=2088627484]
+offset_left = -548.0
+offset_top = 137.0
+offset_right = -212.0
+offset_bottom = 268.0
+
+[node name="Node2D" type="Node2D" parent="." unique_id=796513074]

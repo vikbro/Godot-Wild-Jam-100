@@ -43,6 +43,9 @@ var allSections:Array[Wheel.SectionToWeight] : get = getSections
 func getSections() -> Array[Wheel.SectionToWeight]:
 	return Player.instance.allSections
 
+func center()->Node2D:
+	return $TextureRect/Node2D
+
 func NormalizeSections() -> void:
 	var total = 0
 	for section in allSections:
