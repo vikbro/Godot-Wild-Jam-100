@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bfgn1brb470vr" path="res://scripts/battle_list_option.gd" id="1_88qcd"]
 
-[node name="BattleListOption" type="CenterContainer" unique_id=1073728278]
+[node name="BattleListOption" type="CenterContainer" unique_id=1073728278 node_paths=PackedStringArray("checkBox")]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -11,7 +11,10 @@ offset_bottom = -613.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_88qcd")
+checkBox = NodePath("CheckBox")
 
 [node name="CheckBox" type="CheckBox" parent="." unique_id=605953361]
 layout_mode = 2
 text = "aaaaaaaaaaaaaaaaa"
+
+[connection signal="button_down" from="CheckBox" to="." method="_on_check_box_button_down"]

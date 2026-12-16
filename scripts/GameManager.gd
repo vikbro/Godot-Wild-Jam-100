@@ -17,7 +17,6 @@ func _ready() -> void:
 	
 	Wheel.instance.AddNewSection(dmgAll, 1, Color.BLUE)
 	Wheel.instance.AddNewSection(heal, 1, Color.RED)
-	Wheel.instance.AddNewSection(split, 1, Color.PURPLE)
 	
 	Wheel.instance.Spin()
 

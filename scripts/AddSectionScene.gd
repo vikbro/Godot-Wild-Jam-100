@@ -16,9 +16,6 @@ func _ready():
 	
 	Player.instance.add_child(dmgAll)
 	
-	Wheel.instance.AddNewSection(dmgAll, 20, Color.BLUE,10)
-	Wheel.instance.AddNewSection(heal, 20, Color.BLUE,10)
-	
 	var texture = getNextTexture()
 	for display:section_display in displays:
 		display.sectionChosen.connect(Choose)
