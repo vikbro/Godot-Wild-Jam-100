@@ -14,13 +14,15 @@ var health : int : set = set_health
 var block : int : set = set_block
 var bombStacks:int : set = set_bomb_stacks
 
+func addBombStacks(value:int):
+	bombStacks+= value;
+
 func set_bomb_stacks(value:int):
 	if value>MAX_BOMBS:
 		explode.emit()
 		return
 	bombStacks = value
 	stats_changed.emit()
-	
 
 func set_health(value: int) -> void:
 	health = clampi(value,0,max_health)

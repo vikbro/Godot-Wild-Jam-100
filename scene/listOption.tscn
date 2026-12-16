@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cw55mj5tgidmr"]
+
+[ext_resource type="Script" uid="uid://dvue4m1r37gn7" path="res://scripts/listOption.gd" id="1_j2s6g"]
+
+[node name="ListOption" type="CenterContainer" unique_id=424681461]
+offset_right = 149.0
+offset_bottom = 27.0
+script = ExtResource("1_j2s6g")
+
+[node name="CheckBox" type="CheckBox" parent="." unique_id=653596629]
+layout_mode = 2
+text = "Boost section size"
+
+[connection signal="button_down" from="CheckBox" to="." method="_on_check_box_button_down"]

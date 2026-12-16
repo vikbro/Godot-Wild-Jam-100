@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://c63aitqd81bxl"]
+[gd_scene format=3 uid="uid://d1necengo4kkx"]
 
 [ext_resource type="Script" uid="uid://umpom2xkh13g" path="res://globals/transition.gd" id="1_script"]
 [ext_resource type="Shader" uid="uid://bwcwwmslae5sb" path="res://shaders/circle_transition.gdshader" id="2_shader"]
