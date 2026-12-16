@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://6ddshi4w6tk1" path="res://scene/selector/TargetSelector.tscn" id="7_0qanc"]
 [ext_resource type="Resource" uid="uid://cn5c8kn05hr0f" path="res://enemies/taxman/taxman_enemy.tres" id="8_f6bub"]
 [ext_resource type="Resource" uid="uid://b0gs0e4alxswg" path="res://enemies/police_officer/police_enemy.tres" id="9_r3aus"]
+[ext_resource type="PackedScene" uid="uid://tswio0jxg6" path="res://scene/TODO-list.tscn" id="11_r3aus"]
 
 [sub_resource type="Gradient" id="Gradient_t585p"]
 interpolation_mode = 1
@@ -114,5 +115,7 @@ stats = ExtResource("9_r3aus")
 
 [node name="TargetSelector" parent="." unique_id=739675848 instance=ExtResource("7_0qanc")]
 position = Vector2(904, 251)
+
+[node name="TodoList" parent="." unique_id=1731320824 instance=ExtResource("11_r3aus")]
 
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
