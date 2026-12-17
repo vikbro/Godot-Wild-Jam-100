@@ -6,6 +6,9 @@
 [ext_resource type="PackedScene" uid="uid://xjji5odjeuh7" path="res://scene/ModifyPlaces/AddSectionScene.tscn" id="5_534iy"]
 [ext_resource type="Script" uid="uid://210qrb3v8l14" path="res://scripts/healthBar.gd" id="5_ra4kj"]
 [ext_resource type="Texture2D" uid="uid://blbsn3iuq67d2" path="res://sprites/cross_mark.png" id="6_ra4kj"]
+[ext_resource type="Texture2D" uid="uid://b5rdba1b16u7s" path="res://sprites/todo/todo_left.png" id="left_tex"]
+[ext_resource type="Texture2D" uid="uid://cstetmmwjt1a8" path="res://sprites/todo/todo_right.png" id="right_tex"]
+[ext_resource type="Theme" uid="uid://nfif8egbj2ls" path="res://custom_resources/todo_theme.tres" id="todo_theme"]
 
 [sub_resource type="Gradient" id="Gradient_t585p"]
 interpolation_mode = 1
@@ -32,19 +35,221 @@ script = ExtResource("1_nf65n")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1830059849]
 
-[node name="BasicSection" type="VBoxContainer" parent="." unique_id=784453144]
-offset_left = -491.0
-offset_top = -235.0
-offset_right = -155.0
-offset_bottom = -110.0
+[node name="UI" type="Control" parent="." unique_id=1071477686]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -755.0
+offset_top = -310.0
+offset_right = 755.0
+offset_bottom = 310.0
+scale = Vector2(0.72, 0.72)
+pivot_offset = Vector2(755, 310)
+mouse_filter = 2
+theme = ExtResource("todo_theme")
+
+[node name="Dim" type="ColorRect" parent="UI" unique_id=1959167398]
+layout_mode = 0
+offset_left = -2000.0
+offset_top = -2000.0
+offset_right = 3510.0
+offset_bottom = 2620.0
+color = Color(0.1, 0.06, 0.08, 0.55)
+
+[node name="Panels" type="HBoxContainer" parent="UI" unique_id=1302102035]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 24
+
+[node name="LeftPanel" type="Control" parent="UI/Panels" unique_id=1940099285]
+custom_minimum_size = Vector2(600, 620)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Frame" type="VBoxContainer" parent="UI/Panels/LeftPanel" unique_id=1777652994]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Top" type="NinePatchRect" parent="UI/Panels/LeftPanel/Frame" unique_id=1099975904]
+layout_mode = 2
+size_flags_vertical = 3
+texture = ExtResource("left_tex")
+region_rect = Rect2(0, 0, 550, 130)
+patch_margin_left = 40
+patch_margin_top = 40
+patch_margin_right = 40
+
+[node name="Notch" type="NinePatchRect" parent="UI/Panels/LeftPanel/Frame" unique_id=1070302523]
+custom_minimum_size = Vector2(0, 360)
+layout_mode = 2
+texture = ExtResource("left_tex")
+region_rect = Rect2(0, 130, 550, 360)
+patch_margin_left = 40
+patch_margin_right = 200
+
+[node name="Bottom" type="NinePatchRect" parent="UI/Panels/LeftPanel/Frame" unique_id=1190580830]
+layout_mode = 2
+size_flags_vertical = 3
+texture = ExtResource("left_tex")
+region_rect = Rect2(0, 490, 550, 130)
+patch_margin_left = 40
+patch_margin_right = 40
+patch_margin_bottom = 40
+
+[node name="Content" type="MarginContainer" parent="UI/Panels/LeftPanel" unique_id=1936196520]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 180
+theme_override_constants/margin_bottom = 40
+
+[node name="Tasks" type="VBoxContainer" parent="UI/Panels/LeftPanel/Content" unique_id=1361399321]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="BasicHeader" type="Label" parent="UI/Panels/LeftPanel/Content/Tasks" unique_id=507811516]
+layout_mode = 2
+theme_type_variation = &"TodoHeader"
+text = "Basic"
+
+[node name="BasicSection" type="VBoxContainer" parent="UI/Panels/LeftPanel/Content/Tasks" unique_id=784453144]
+unique_name_in_owner = true
+layout_mode = 2
 script = ExtResource("2_v2uul")
 numberOfOption = 3
 disabledCross = ExtResource("6_ra4kj")
 
+[node name="Gap" type="Control" parent="UI/Panels/LeftPanel/Content/Tasks" unique_id=496555068]
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="DoublePickHeader" type="Label" parent="UI/Panels/LeftPanel/Content/Tasks" unique_id=1826362772]
+layout_mode = 2
+theme_type_variation = &"TodoHeader"
+text = "Battle pick"
+
+[node name="BattleSection" type="VBoxContainer" parent="UI/Panels/LeftPanel/Content/Tasks" unique_id=2088627484]
+layout_mode = 2
+
+[node name="WheelSlot" type="Control" parent="UI/Panels/LeftPanel" unique_id=1199315425]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -138.0
+offset_top = -150.0
+offset_right = 162.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="RightPanel" type="Control" parent="UI/Panels" unique_id=1121693763]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Frame" type="VBoxContainer" parent="UI/Panels/RightPanel" unique_id=1452662844]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Top" type="NinePatchRect" parent="UI/Panels/RightPanel/Frame" unique_id=1418466550]
+layout_mode = 2
+size_flags_vertical = 3
+texture = ExtResource("right_tex")
+region_rect = Rect2(0, 0, 550, 130)
+patch_margin_left = 40
+patch_margin_top = 40
+patch_margin_right = 40
+
+[node name="Notch" type="NinePatchRect" parent="UI/Panels/RightPanel/Frame" unique_id=1802904873]
+custom_minimum_size = Vector2(0, 360)
+layout_mode = 2
+texture = ExtResource("right_tex")
+region_rect = Rect2(0, 130, 550, 360)
+patch_margin_left = 200
+patch_margin_right = 40
+
+[node name="Bottom" type="NinePatchRect" parent="UI/Panels/RightPanel/Frame" unique_id=499804946]
+layout_mode = 2
+size_flags_vertical = 3
+texture = ExtResource("right_tex")
+region_rect = Rect2(0, 490, 550, 130)
+patch_margin_left = 40
+patch_margin_right = 40
+patch_margin_bottom = 40
+
+[node name="ModificationArea" type="Control" parent="UI/Panels/RightPanel" unique_id=302128585]
+unique_name_in_owner = true
+clip_contents = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 190.0
+offset_top = 40.0
+offset_right = -40.0
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Slot" type="Control" parent="UI/Panels/RightPanel/ModificationArea" unique_id=1059051491]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Placeholder" type="Label" parent="UI/Panels/RightPanel/ModificationArea/Slot" unique_id=751549248]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"TodoHint"
+text = "Pick a task from the list"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
 [node name="ChangeWeight" parent="." unique_id=199833204 instance=ExtResource("3_031so")]
+unique_name_in_owner = true
 wheelRadius = 250.0
 
 [node name="AddSectionScene" parent="." unique_id=241000573 instance=ExtResource("5_534iy")]
+unique_name_in_owner = true
 position = Vector2(3100, 0)
 
 [node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=1329903736]
@@ -60,12 +265,7 @@ texture_progress = SubResource("GradientTexture2D_g1qw4")
 script = ExtResource("5_ra4kj")
 
 [node name="newSectionPosition" type="Node2D" parent="." unique_id=767125091]
-position = Vector2(460, 0)
-
-[node name="BattleSection" type="VBoxContainer" parent="." unique_id=2088627484]
-offset_left = -548.0
-offset_top = 137.0
-offset_right = -212.0
-offset_bottom = 268.0
+unique_name_in_owner = true
+position = Vector2(278.6, 0)
 
 [node name="Node2D" type="Node2D" parent="." unique_id=796513074]
