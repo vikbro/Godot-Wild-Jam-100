@@ -11,6 +11,7 @@
 [ext_resource type="Resource" uid="uid://cn5c8kn05hr0f" path="res://enemies/taxman/taxman_enemy.tres" id="8_f6bub"]
 [ext_resource type="Resource" uid="uid://b0gs0e4alxswg" path="res://enemies/police_officer/police_enemy.tres" id="9_r3aus"]
 [ext_resource type="PackedScene" uid="uid://tswio0jxg6" path="res://scene/TODO-list.tscn" id="11_r3aus"]
+[ext_resource type="Script" uid="uid://c1nrdxu2ajo4b" path="res://scripts/debug_tool.gd" id="12_l37l5"]
 
 [sub_resource type="Gradient" id="Gradient_t585p"]
 interpolation_mode = 1
@@ -42,8 +43,9 @@ gradient = SubResource("Gradient_crmlf")
 fill = 1
 fill_from = Vector2(0.5, 0.5)
 
-[node name="Game" type="Node2D" unique_id=1527824172]
+[node name="Game" type="Node2D" unique_id=1527824172 node_paths=PackedStringArray("wheel")]
 script = ExtResource("1_e7hha")
+wheel = NodePath("Control")
 
 [node name="Background" parent="." unique_id=793917407 instance=ExtResource("2_qto5f")]
 
@@ -94,10 +96,13 @@ offset_bottom = 319.0
 texture = SubResource("GradientTexture2D_vg7sv")
 
 [node name="Control" parent="." unique_id=285697308 instance=ExtResource("1_4aemu")]
-offset_left = -500.0
-offset_top = 20.0
-offset_right = -500.0
-offset_bottom = 20.0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 1
+grow_vertical = 1
 
 [node name="EnemyHandler" type="Node2D" parent="." unique_id=1916179975]
 position = Vector2(904, 251)
@@ -117,5 +122,23 @@ stats = ExtResource("9_r3aus")
 position = Vector2(904, 251)
 
 [node name="TodoList" parent="." unique_id=1731320824 instance=ExtResource("11_r3aus")]
+visible = false
+
+[node name="DEBUG TOOL" type="CanvasLayer" parent="." unique_id=1627953467 node_paths=PackedStringArray("todo_list")]
+layer = 3
+script = ExtResource("12_l37l5")
+todo_list = NodePath("../TodoList")
+
+[node name="Button" type="Button" parent="DEBUG TOOL" unique_id=137392706]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -170.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = 50.0
+grow_horizontal = 0
+text = "ENTER TODO"
 
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="DEBUG TOOL/Button" to="DEBUG TOOL" method="_on_button_pressed"]

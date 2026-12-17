@@ -22,9 +22,9 @@ func _ready() -> void:
 		self.add_child(option)
 		allAvaliableOptions.erase(option)
 		
-		option.changeWeight = $"../ChangeWeight"
-		option.addSectionObject = $"../AddSectionScene"
-		option.sectionsPosition = $"../newSectionPosition".global_position
+		option.changeWeight = %ChangeWeight
+		option.addSectionObject = %AddSectionScene
+		option.sectionsPosition = %newSectionPosition.global_position
 		
 		var checkBox := CheckBox.new()
 		checkBox.button_down.connect(option.chosen)

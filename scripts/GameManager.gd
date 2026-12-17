@@ -15,7 +15,7 @@ func _ready() -> void:
 	Player.instance.add_child(dmgAll)
 	Player.instance.add_child(heal)
 	
-	Wheel.instance.AddNewSection(dmgAll, 1, Color.BLUE)
+	Wheel.instance.AddNewSection(dmgAll, 10, Color.BLUE)
 	Wheel.instance.AddNewSection(heal, 1, Color.RED)
 	
 	Wheel.instance.Spin()
