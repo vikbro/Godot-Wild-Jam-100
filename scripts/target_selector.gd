@@ -6,7 +6,7 @@ const ARC_POINTS := 8
 @onready var target_selector_arc: Line2D = $CanvasLayer/TargetSelectorArc
 
 #Maybe add the Effect (Section here)?
-var end_target: Area2D
+var end_target: CanvasItem
 var targeting := false
 
 func _ready() -> void:
@@ -14,7 +14,7 @@ func _ready() -> void:
 	Events.target_aim_ended.connect(_on_aim_ended)
 
 func _process(delta: float) -> void:
-	if not targeting:
+	if not targeting or not end_target:
 		return
 	
 	area_2d.position = get_local_mouse_position()
@@ -24,8 +24,11 @@ func _process(delta: float) -> void:
 func _get_points() -> Array:
 	var points := []
 	var start := end_target.get_global_transform_with_canvas().origin
-	var sprite: Sprite2D = end_target.get_node("Sprite2D")
-	start.x += sprite.get_rect().size.x / 2
+	# Start from the right edge of a Sprite2D target (the player); targets
+	# without one (e.g. the wheel's centre) start from their own position.
+	var sprite := end_target.get_node_or_null("Sprite2D") as Sprite2D
+	if sprite:
+		start.x += sprite.get_rect().size.x / 2
 	var target := get_viewport().get_mouse_position()
 	var distance := (target - start)
 	
@@ -45,7 +48,7 @@ func ease_out_cubic(number: float) -> float:
 	return 1.0 - pow(1.0 - number, 3.0)
 
 
-func _on_aim_started(target_from: Area2D) -> void:
+func _on_aim_started(target_from: CanvasItem) -> void:
 #	Check if its player
 
 	targeting = true
@@ -55,7 +58,7 @@ func _on_aim_started(target_from: Area2D) -> void:
 	
 	pass
 
-func _on_aim_ended(_target_from: Area2D) -> void:
+func _on_aim_ended(_target_from: CanvasItem) -> void:
 	
 	targeting = false
 	target_selector_arc.clear_points()
