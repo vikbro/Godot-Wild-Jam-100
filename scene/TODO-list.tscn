@@ -37,8 +37,9 @@ gradient = SubResource("Gradient_vg7sv")
 fill = 1
 fill_from = Vector2(0.5, 0.5)
 
-[node name="TodoList" type="Node2D" unique_id=1731320824]
+[node name="TodoList" type="Node2D" unique_id=1731320824 node_paths=PackedStringArray("sectionsStartingPosition")]
 script = ExtResource("1_nf65n")
+sectionsStartingPosition = NodePath("Node2D2")
 open_on_start = true
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1830059849]
@@ -282,3 +283,6 @@ unique_name_in_owner = true
 position = Vector2(278.6, 0)
 
 [node name="Node2D" type="Node2D" parent="." unique_id=796513074]
+
+[node name="Node2D2" type="Node2D" parent="." unique_id=1426362395]
+position = Vector2(3101, 6)

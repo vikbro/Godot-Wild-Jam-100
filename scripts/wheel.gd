@@ -89,8 +89,15 @@ func FixWheel():
 	$TextureRect.material.set_shader_parameter("colors", colors);
 	pass
 
-func AddNewSection(section:Section, weight:float, color:Color, strength:int = 10) -> void:
+func AddNewSection(section:Section, weight:float, color:Color, strength:int = 1) -> void:
 	allSections.append(SectionToWeight.new(section,weight,color, strength))
+	#NormalizeSections()
+	FixWheel()
+
+func AddNewSectionByPercentage(section:Section, weight:float, color:Color, strength:int = 1) -> void:
+	var actualWeight = weight * getTotalOfWeights()
+	
+	allSections.append(SectionToWeight.new(section,actualWeight,color, strength))
 	#NormalizeSections()
 	FixWheel()
 
