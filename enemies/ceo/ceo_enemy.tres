@@ -1,7 +1,17 @@
 [gd_resource type="Resource" script_class="EnemyStats" format=3 uid="uid://mwro12p88d53"]
 
+[ext_resource type="PackedScene" uid="uid://dv4vnndkknn5s" path="res://enemies/test/test_enemy_ai.tscn" id="1_b3vay"]
 [ext_resource type="Script" uid="uid://da3u6107w3pen" path="res://custom_resources/enemy_stats.gd" id="1_xart6"]
+[ext_resource type="Texture2D" uid="uid://bjsht7jlnnfwr" path="res://icon.svg" id="2_murqy"]
+[ext_resource type="Texture2D" uid="uid://8ffr8ka8rj8t" path="res://sprites/ceo/ceo_stockholder.png" id="4_hw4c1"]
+[ext_resource type="Material" uid="uid://bwhg02tnwa88l" path="res://custom_resources/pattern_olive.tres" id="5_murqy"]
 
 [resource]
 script = ExtResource("1_xart6")
+enemy_name = "CEO"
+silhouette = ExtResource("4_hw4c1")
+silhouette_material = ExtResource("5_murqy")
+character_art = ExtResource("2_murqy")
+ai = ExtResource("1_b3vay")
+max_health = 20
 metadata/_custom_type_script = "uid://da3u6107w3pen"
