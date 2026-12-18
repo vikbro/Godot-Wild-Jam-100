@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://d1necengo4kkx"]
+[gd_scene format=3 uid="uid://bq7n07uqi2v5c"]
 
 [ext_resource type="Script" uid="uid://umpom2xkh13g" path="res://globals/transition.gd" id="1_script"]
 [ext_resource type="Shader" uid="uid://bwcwwmslae5sb" path="res://shaders/circle_transition.gdshader" id="2_shader"]
@@ -6,13 +6,11 @@
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_swirl"]
 shader = ExtResource("2_shader")
 shader_parameter/progress = 0.0
-shader_parameter/twist_sign = 1.0
-shader_parameter/spin = 0.0
-shader_parameter/arms = 4.0
-shader_parameter/max_twist = 9.0
-shader_parameter/color_a = Color(0.27, 0.21, 0.25, 1)
-shader_parameter/color_b = Color(0.47, 0.26, 0.29, 1)
-shader_parameter/edge_color = Color(0.95, 0.8, 0.52, 1)
+shader_parameter/color = Color(0.16, 0.12, 0.15, 1)
+shader_parameter/ring_color = Color(0.95, 0.8, 0.52, 1)
+shader_parameter/ring_width = 8.0
+shader_parameter/center = Vector2(0.5, 0.5)
+shader_parameter/softness = 1.5
 
 [node name="Transition" type="CanvasLayer" unique_id=1931126865]
 process_mode = 3

@@ -23,3 +23,7 @@ func updateVisuals():
 
 func _ready() -> void:
 	instance = self
+
+
+func take_damage(damage: int) -> void:
+	stats.take_damage(damage)

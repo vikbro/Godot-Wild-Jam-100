@@ -4,6 +4,7 @@ class_name EnemyHandler
 @export var enemyPositions:Array[Node2D]
 
 func _ready() -> void:
+	Events.player_turn_ended.connect(start_turn)
 	Events.enemy_action_complete.connect(_on_enemy_action_complete)
 	Events.enemySpawned.connect(AddEnemy)
 
@@ -24,6 +25,7 @@ func start_turn() -> void:
 
 func _on_enemy_action_complete(enemy: Enemy) -> void:
 	if enemy.get_index() == get_child_count() - 1:
+		reset_enemy_actions()   # pick (and show) each enemy's next move
 		Events.enemy_turn_ended.emit()
 		return
 	

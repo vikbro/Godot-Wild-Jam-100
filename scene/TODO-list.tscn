@@ -4,7 +4,6 @@
 [ext_resource type="Script" uid="uid://cp2uablv8lh47" path="res://scripts/basic_section.gd" id="2_v2uul"]
 [ext_resource type="PackedScene" uid="uid://c0me0t1rggffx" path="res://scene/ModifyPlaces/changeWeight.tscn" id="3_031so"]
 [ext_resource type="PackedScene" uid="uid://xjji5odjeuh7" path="res://scene/ModifyPlaces/AddSectionScene.tscn" id="5_534iy"]
-[ext_resource type="Script" uid="uid://210qrb3v8l14" path="res://scripts/healthBar.gd" id="5_ra4kj"]
 [ext_resource type="Texture2D" uid="uid://blbsn3iuq67d2" path="res://sprites/cross_mark.png" id="6_ra4kj"]
 [ext_resource type="Script" uid="uid://bpuqnmne4v8u" path="res://scripts/battle_section.gd" id="7_7ct6c"]
 [ext_resource type="Script" uid="uid://b2ntx3pdovo56" path="res://scene/battleInfo/battleInfo.gd" id="8_pn5ap"]
@@ -265,18 +264,6 @@ wheelRadius = 250.0
 [node name="AddSectionScene" parent="." unique_id=241000573 instance=ExtResource("5_534iy")]
 unique_name_in_owner = true
 position = Vector2(3100, 0)
-
-[node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=1329903736]
-texture_filter = 1
-offset_left = -542.0
-offset_top = -300.0
-offset_right = -441.0
-offset_bottom = -199.0
-value = 100.0
-fill_mode = 4
-texture_under = SubResource("GradientTexture2D_7ct6c")
-texture_progress = SubResource("GradientTexture2D_g1qw4")
-script = ExtResource("5_ra4kj")
 
 [node name="newSectionPosition" type="Node2D" parent="." unique_id=767125091]
 unique_name_in_owner = true
