@@ -2,8 +2,9 @@ class_name DamageSelf
 
 extends Section
 
-var strength:int
-
+func GetTooltipText():
+	return "SUICIDE!!!!!!!!!!!!!"
+	
 func GetName()->String:
 	return "Damage"
 

@@ -3,13 +3,12 @@
 [ext_resource type="Script" uid="uid://dnwpb02tmorli" path="res://scripts/change_weight.gd" id="1_v015i"]
 [ext_resource type="Script" uid="uid://sgqxpneyhnon" path="res://scripts/BoostWeightOfSection.gd" id="3_upvnn"]
 
-[node name="ChangeWeight" type="Node2D" unique_id=199833204 node_paths=PackedStringArray("wheelPosition", "wheelModifier")]
+[node name="ChangeWeight" type="Node2D" unique_id=199833204 node_paths=PackedStringArray("wheelModifier")]
 script = ExtResource("1_v015i")
-wheelPosition = NodePath("")
 wheelRadius = 180.0
 wheelModifier = NodePath("BoostWeightOfSection")
 
 [node name="BoostWeightOfSection" type="Node" parent="." unique_id=1465011288]
 script = ExtResource("3_upvnn")
-amount = 10.0
+amount = 0.2
 metadata/_custom_type_script = "uid://sgqxpneyhnon"

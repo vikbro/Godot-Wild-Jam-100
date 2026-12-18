@@ -2,6 +2,9 @@ class_name Section
 
 extends Node
 
+func GetTooltipText():
+	return "this is an effect"
+
 func GetName()->String:
 	return "noSectionType"
 

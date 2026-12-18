@@ -4,6 +4,9 @@ extends Section
 
 var strength:int
 
+func GetTooltipText():
+	return "shatters the wheel and disapears"
+
 func GetName()->String:
 	return "Split"
 

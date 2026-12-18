@@ -64,6 +64,11 @@ func FixSectionLable(section:SectionToWeight, currentAngle:float, total:float):
 	
 	section.label.text = section.section.GetName()
 
+func ResetRotation():
+	currentRotation = 0;
+	targetOrientation = 0;
+	rotation = 0
+
 func FixWheel():
 	var weights:Array[float] = [];
 	var colors:Array[Vector4]
@@ -172,10 +177,17 @@ func StopHighlighting():
 func SetHighlightingAngle(angle:float):
 	$TextureRect.material.set_shader_parameter("angleToHighlight", angle);
 
-func boostSection(section:Section, amount:int) -> void:
+func boostSection(section:Section, amount:float) -> void:
+	var total = getTotalOfWeights()
+	
 	for sectionInfo in allSections:
+		
 		if(sectionInfo.section == section):
-			sectionInfo.weight += amount
+			var difference = amount*getTotalOfWeights();
+			sectionInfo.weight += difference
+		
+		if sectionInfo.weight/total > 0.5 and sectionInfo.section is Popularity:
+			$"../WinScreen".visible = true;
 	
 	FixWheel()
 

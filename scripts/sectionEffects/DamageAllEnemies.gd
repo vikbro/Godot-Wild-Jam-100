@@ -2,8 +2,9 @@ class_name DamageAllEnemies
 
 extends Section
 
-var strength:int
-
+func GetTooltipText():
+	return "deals damage to all enemies"
+	
 func GetName()->String:
 	return "Slash"
 

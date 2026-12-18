@@ -1,6 +1,8 @@
 extends Node2D
 class_name EnemyHandler
 
+@export var enemyPositions:Array[Node2D]
+
 func _ready() -> void:
 	Events.enemy_action_complete.connect(_on_enemy_action_complete)
 	Events.enemySpawned.connect(AddEnemy)
@@ -31,3 +33,10 @@ func _on_enemy_action_complete(enemy: Enemy) -> void:
 
 func AddEnemy(enemy:Enemy):
 	self.add_child(enemy)
+	enemy.global_position = enemyPositions[get_children().size() - 1].global_position
+	
+	enemy.scale = Vector2(0.6,0.6);
+
+func _on_child_exiting_tree(node: Node) -> void:
+	if self.get_children().size() == 1:
+		$"../TodoList".open();

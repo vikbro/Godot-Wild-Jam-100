@@ -1,6 +1,6 @@
 class_name section_display
 
-extends Node2D
+extends Control
 
 signal sectionChosen
 var section:Section
@@ -9,6 +9,8 @@ var hovering:bool
 func SetSection(section_:Section):
 	$Label.text = section_.GetName();
 	section = section_
+	print( section.GetTooltipText())
+	self.tooltip_text = section.GetTooltipText()
 
 func SetTexture(texture_:Texture2D):
 	$TextureRect.material.set_shader_parameter("centerTexture", texture_);

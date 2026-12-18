@@ -15,7 +15,11 @@ func Lock(choice:listOption):
 		if not choice == option:
 			option.Off()
 
-func _ready() -> void:
+func start() -> void:
+	for child in self.get_children():
+		child.queue_free()
+	allOptions.clear()
+	
 	for temp in allAvaliableOptions:
 		var option:listOption  = temp.duplicate()
 		

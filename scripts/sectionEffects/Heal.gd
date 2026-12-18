@@ -2,6 +2,9 @@ class_name Heal
 
 extends Section
 
+func GetTooltipText():
+	return "heals you"
+
 func GetName()->String:
 	return "Heal"
 

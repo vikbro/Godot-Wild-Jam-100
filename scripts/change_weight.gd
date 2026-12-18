@@ -11,6 +11,9 @@ var angle:float
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("mouse_click") && isGlowing:
 		wheelModifier.SectionChosen(Wheel.instance.GetSectionByAngle(angle +PI))
+		shouldWork = false
+		isGlowing = false
+		Wheel.instance.StopHighlighting()
 
 func _on_control_mouse_entered() -> void:
 	trackMouse=true

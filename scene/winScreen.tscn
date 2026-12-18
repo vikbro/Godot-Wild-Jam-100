@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://d3hdso75jw0mn"]
+
+[ext_resource type="Script" uid="uid://brd0rldl0hnbr" path="res://scripts/win_screen.gd" id="1_xn77j"]
+
+[sub_resource type="Gradient" id="Gradient_1f7ao"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_1f7ao"]
+gradient = SubResource("Gradient_1f7ao")
+
+[node name="WinScreen" type="Control" unique_id=2086325164]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_xn77j")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=657223131]
+layout_mode = 0
+offset_left = 127.0
+offset_top = 84.0
+offset_right = 986.0
+offset_bottom = 512.0
+texture = SubResource("GradientTexture1D_1f7ao")
+
+[node name="TextEdit" type="TextEdit" parent="TextureRect" unique_id=1919285390]
+layout_mode = 0
+offset_left = 200.0
+offset_top = 104.0
+offset_right = 613.0
+offset_bottom = 308.0
+theme_override_font_sizes/font_size = 50
+text = "YOU WIN"
+
+[node name="Button" type="Button" parent="." unique_id=1709810430]
+layout_mode = 0
+offset_left = 436.0
+offset_top = 414.0
+offset_right = 627.0
+offset_bottom = 488.0
+text = "YIPEEEEEE"
+
+[connection signal="button_down" from="Button" to="." method="_on_button_button_down"]

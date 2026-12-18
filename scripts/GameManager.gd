@@ -8,17 +8,19 @@ func _ready() -> void:
 	Wheel.instance.position = Vector2(-500,20)
 	
 	var heal:Section = Heal.new();
-	
+	var enemyTurn:Section = EnemyTurnSection.new();
 	var dmgAll:Section = DealDamage.new();
-	var split:Section = Split.new();
+	var popularity:Section = Popularity.new();
 	
 	Player.instance.add_child(dmgAll)
 	Player.instance.add_child(heal)
+	Player.instance.add_child(popularity)
+	Player.instance.add_child(enemyTurn)
 	
-	Wheel.instance.AddNewSection(dmgAll, 10, Color.BLUE)
-	Wheel.instance.AddNewSection(heal, 1, Color.RED)
-	
-	Wheel.instance.Spin()
+	Wheel.instance.AddNewSection(dmgAll, 100, Color.BLUE)
+	Wheel.instance.AddNewSection(heal, 50, Color.RED)
+	Wheel.instance.AddNewSection(popularity, 20, Color.RED)
+	Wheel.instance.AddNewSection(enemyTurn, 100, Color.RED)
 
 
 func _on_button_pressed() -> void:

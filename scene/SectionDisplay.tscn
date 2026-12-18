@@ -10,21 +10,24 @@ shader = ExtResource("2_78dnp")
 shader_parameter/centerTexture = ExtResource("3_7v8jg")
 shader_parameter/colorToChange = Vector4(210, 201, 165, 255)
 
-[node name="SectionDisplay" type="Node2D" unique_id=1900631877]
+[node name="SectionDisplay" type="Control" unique_id=96282481]
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 1
 script = ExtResource("1_jrrkx")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1648115553]
 material = SubResource("ShaderMaterial_d00d3")
+layout_mode = 0
 offset_left = -162.0
 offset_top = -180.0
 offset_right = 162.0
 offset_bottom = 179.0
 pivot_offset = Vector2(616, 493)
-tooltip_text = "HAHAHAHAHA HIHIHIHIHIH THIS IS BUG
-"
 texture = ExtResource("2_d00d3")
 
 [node name="Label" type="Label" parent="." unique_id=753158382]
+layout_mode = 0
 offset_left = 41.0
 offset_top = -163.0
 offset_right = 283.12695
@@ -40,4 +43,3 @@ polygon = PackedVector2Array(-157, -140, -89, -165, -44, -177, 45, -175, 108, -1
 
 [connection signal="mouse_entered" from="Area2D" to="." method="_on_area_2d_mouse_entered"]
 [connection signal="mouse_exited" from="Area2D" to="." method="_on_area_2d_mouse_exited"]
-[connection signal="mouse_shape_entered" from="Area2D" to="." method="_on_area_2d_mouse_shape_entered"]

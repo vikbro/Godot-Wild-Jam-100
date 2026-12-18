@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BattleInfo" format=3 uid="uid://dpoc8i4b2rhgk"]
+
+[ext_resource type="Script" uid="uid://da3u6107w3pen" path="res://custom_resources/enemy_stats.gd" id="1_1rjnv"]
+[ext_resource type="Script" uid="uid://b2ntx3pdovo56" path="res://scene/battleInfo/battleInfo.gd" id="2_3ld7x"]
+[ext_resource type="Resource" uid="uid://cn5c8kn05hr0f" path="res://enemies/taxman/taxman_enemy.tres" id="2_ogjy3"]
+
+[resource]
+script = ExtResource("2_3ld7x")
+enemies = Array[ExtResource("1_1rjnv")]([ExtResource("2_ogjy3"), ExtResource("2_ogjy3")])
+name = "END TAXES"
+metadata/_custom_type_script = "uid://b2ntx3pdovo56"

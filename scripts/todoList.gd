@@ -51,6 +51,10 @@ func _unhandled_input(event: InputEvent) -> void:
 func open() -> void:
 	if is_open:
 		return
+	
+	%BasicSection.start()
+	$UI/Panels/LeftPanel/Content/Tasks/BattleSection.start()
+	
 	is_open = true
 	show()  
 	_ui.show()
@@ -65,6 +69,7 @@ func open() -> void:
 
 	var wheel := Wheel.instance
 	if wheel:
+		wheel.ResetRotation();
 		_wheel_home_position = wheel.position
 		_wheel_home_scale = wheel.scale
 		_move_wheel(_wheel_target_position(wheel), _wheel_target_scale(wheel), open_time)

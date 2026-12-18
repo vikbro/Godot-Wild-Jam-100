@@ -53,11 +53,6 @@ func setup_ai() -> void:
 	enemy_action_picker = new_action_picker
 	enemy_action_picker.enemy = self
 
-func _ready() -> void:
-	await get_tree().create_timer(2).timeout
-	take_damage(6)
-	stats.block += 4
-
 func update_stats() -> void:
 	
 	stats_ui.update_stats(stats)
