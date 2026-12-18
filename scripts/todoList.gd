@@ -1,5 +1,7 @@
 extends Node2D
 
+@export var sectionsStartingPosition:Node2D
+
 @export var open_on_start := false
 @export var open_time := 0.6
 @export var close_time := 0.4
@@ -54,6 +56,8 @@ func open() -> void:
 	
 	%BasicSection.start()
 	$UI/Panels/LeftPanel/Content/Tasks/BattleSection.start()
+	%AddSectionScene.start()
+	%AddSectionScene.global_position = sectionsStartingPosition.global_position
 	
 	is_open = true
 	show()  

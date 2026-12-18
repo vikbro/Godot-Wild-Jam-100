@@ -19,7 +19,7 @@ func set_stat(value : Stats) ->void:
 	
 	if not stats.stats_changed.is_connected(update_stats):
 		stats.stats_changed.connect(update_stats)
-
+	
 	update_enemy()
 
 	pass

@@ -2,6 +2,8 @@ extends Node2D
 
 @export var displays: Array[section_display]
 
+const weight:float = 0.2
+
 var allAvaliableSectionTypes: Array[Section]=[
 	EnemyTurnSection.new(),
 	Split.new(),
@@ -10,7 +12,7 @@ var allAvaliableSectionTypes: Array[Section]=[
 	DamageAllEnemies.new()
 ]
 
-func _ready():
+func start():
 	var heal:Section = Heal.new();
 	var dmgAll:Section = DamageAllEnemies.new();
 	
@@ -23,13 +25,12 @@ func _ready():
 		
 		var sectionPicked = allAvaliableSectionTypes.pick_random()
 		display.SetSection(sectionPicked)
-		allAvaliableSectionTypes.erase(sectionPicked)
 
 func Choose(section_:Section) ->void:
 	for display:section_display in displays:
 		display.queue_free()
 	
-	Wheel.instance.AddNewSection(section_, 5, Color.RED,10)
+	Wheel.instance.AddNewSectionByPercentage(section_, weight, Color.RED,10)
 
 func getNextTexture() -> Texture2D:
 	return Wheel.instance.getNextTexture()

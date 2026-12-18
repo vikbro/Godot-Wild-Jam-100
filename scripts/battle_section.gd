@@ -23,5 +23,5 @@ func optionPicked(option:battle_list_option):
 	
 	for enemy in option.battleInfo.enemies:
 		var enemyObject : Enemy = enemyScene.instantiate()
-		enemyObject.stats = enemy
+		enemyObject.stats = enemy.duplicate()
 		Events.enemySpawned.emit(enemyObject)
