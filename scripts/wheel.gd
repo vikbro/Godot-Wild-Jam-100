@@ -195,6 +195,7 @@ func boostSection(section:Section, amount:float) -> void:
 		
 		if sectionInfo.weight/total > 0.5 and sectionInfo.section is Popularity:
 			$"../WinScreen".visible = true;
+			$"../WinScreen".startMenu(true)
 	
 	FixWheel()
 

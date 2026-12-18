@@ -140,11 +140,9 @@ position = Vector2(229, -202)
 position = Vector2(-3, -212)
 
 [node name="WinScreen" parent="." unique_id=2086325164 instance=ExtResource("10_f6bub")]
-visible = false
-offset_left = -522.0
-offset_top = -291.0
-offset_right = -522.0
-offset_bottom = -291.0
+unique_name_in_owner = true
+offset_top = 1064.0
+offset_bottom = 1064.0
 
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
 [connection signal="child_exiting_tree" from="EnemyHandler" to="EnemyHandler" method="_on_child_exiting_tree"]

@@ -14,6 +14,10 @@ func set_player_stats(value : PlayerStats) ->void:
 		stats.stats_changed.connect(updateVisuals)
 
 func updateVisuals():
+	if stats.health <= 0:
+		%WinScreen.startMenu(false)
+		pass
+	
 	Healthbar.SetValue(stats.health)
 	pass
 

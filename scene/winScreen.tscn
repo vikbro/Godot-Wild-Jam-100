@@ -1,12 +1,23 @@
 [gd_scene format=3 uid="uid://d3hdso75jw0mn"]
 
 [ext_resource type="Script" uid="uid://brd0rldl0hnbr" path="res://scripts/win_screen.gd" id="1_xn77j"]
+[ext_resource type="Shader" uid="uid://lnwhf8vto05k" path="res://shaders/winScreen.gdshader" id="2_10ndg"]
+[ext_resource type="Texture2D" uid="uid://tr1ga1njpxgn" path="res://sprites/bakground win.png" id="2_c3uc5"]
+[ext_resource type="Texture2D" uid="uid://bxqib5ehirh8g" path="res://sprites/arrow_new.png" id="3_l10wu"]
 
-[sub_resource type="Gradient" id="Gradient_1f7ao"]
-colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_c3uc5"]
+shader = ExtResource("2_10ndg")
 
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_1f7ao"]
-gradient = SubResource("Gradient_1f7ao")
+[sub_resource type="Gradient" id="Gradient_xn77j"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.71206224)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_xn77j"]
+gradient = SubResource("Gradient_xn77j")
+width = 200
+height = 200
+fill = 1
+fill_from = Vector2(0.5, 0.5)
 
 [node name="WinScreen" type="Control" unique_id=2086325164]
 layout_mode = 3
@@ -17,29 +28,70 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_xn77j")
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=657223131]
+[node name="Control" type="CenterContainer" parent="." unique_id=1479418436]
 layout_mode = 0
-offset_left = 127.0
-offset_top = 84.0
-offset_right = 986.0
-offset_bottom = 512.0
-texture = SubResource("GradientTexture1D_1f7ao")
+offset_left = -540.0
+offset_top = -290.0
+offset_right = 612.0
+offset_bottom = 358.0
+scale = Vector2(0.9362335, 0.87593013)
 
-[node name="TextEdit" type="TextEdit" parent="TextureRect" unique_id=1919285390]
+[node name="CenterContainer" type="CenterContainer" parent="Control" unique_id=719225978]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="Control/CenterContainer" unique_id=657223131]
+custom_minimum_size = Vector2(1000, 600)
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_stretch_ratio = 0.0
+texture = ExtResource("2_c3uc5")
+
+[node name="TextureRect3" type="TextureRect" parent="Control/CenterContainer/TextureRect" unique_id=1819980956]
+custom_minimum_size = Vector2(50, 50)
 layout_mode = 0
-offset_left = 200.0
-offset_top = 104.0
-offset_right = 613.0
-offset_bottom = 308.0
-theme_override_font_sizes/font_size = 50
-text = "YOU WIN"
+offset_left = 344.83517
+offset_top = 283.1021
+offset_right = 394.83517
+offset_bottom = 333.1021
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = ExtResource("3_l10wu")
+expand_mode = 1
+stretch_mode = 4
 
-[node name="Button" type="Button" parent="." unique_id=1709810430]
+[node name="Button" type="Button" parent="Control/CenterContainer/TextureRect" unique_id=1709810430]
 layout_mode = 0
-offset_left = 436.0
-offset_top = 414.0
-offset_right = 627.0
-offset_bottom = 488.0
-text = "YIPEEEEEE"
+offset_left = 403.5812
+offset_top = 487.4563
+offset_right = 594.5812
+offset_bottom = 561.4563
+text = "Main Menu"
 
-[connection signal="button_down" from="Button" to="." method="_on_button_button_down"]
+[node name="TextureRect2" type="TextureRect" parent="Control/CenterContainer" unique_id=151172472]
+material = SubResource("ShaderMaterial_c3uc5")
+layout_mode = 2
+offset_transform_enabled = true
+texture = SubResource("GradientTexture2D_xn77j")
+
+[node name="Label" type="Label" parent="Control/CenterContainer/TextureRect2" unique_id=1687367486]
+layout_mode = 0
+offset_left = 20.670958
+offset_top = 88.81033
+offset_right = 82.6213
+offset_bottom = 122.651695
+text = "WIN"
+vertical_alignment = 1
+resize_font_to_fit = true
+
+[node name="Label2" type="Label" parent="Control/CenterContainer/TextureRect2" unique_id=1769142467]
+layout_mode = 0
+offset_left = 121.07326
+offset_top = 89.951965
+offset_right = 183.07326
+offset_bottom = 123.951965
+scale = Vector2(-1, -1)
+pivot_offset = Vector2(31, 17)
+text = "LOSE"
+vertical_alignment = 1
+resize_font_to_fit = true
+
+[connection signal="button_down" from="Control/CenterContainer/TextureRect/Button" to="." method="_on_button_button_down"]
