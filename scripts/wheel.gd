@@ -141,7 +141,7 @@ func Spin() -> void:
 	if !canSpin:
 		return
 	canSpin = false;
-	timeToSpinFor = rng.randf_range(5, 8)
+	timeToSpinFor = rng.randf_range(1, 2)
 	
 	acceleration = CalculateAcceleration();
 	targetOrientation = CalculateDistance()

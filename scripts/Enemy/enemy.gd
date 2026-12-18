@@ -52,6 +52,7 @@ func setup_ai() -> void:
 	add_child(new_action_picker)
 	enemy_action_picker = new_action_picker
 	enemy_action_picker.enemy = self
+	update_action()   # choose the first move right away
 
 func update_stats() -> void:
 	
@@ -82,7 +83,9 @@ func do_turn() -> void:
 		return
 	stats.block = 0
 	
-	if not current_action: 
+	if not current_action:
+		# Nothing to do: still report back, or the handler waits forever.
+		Events.enemy_action_complete.emit.call_deferred(self)
 		return
 	
 	current_action.perform_action()

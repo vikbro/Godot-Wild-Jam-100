@@ -41,7 +41,7 @@ shader_parameter/colors = PackedVector4Array(0, 1, 0, 1, 1, 0, 0, 1, 0, 0, 1, 1,
 shader_parameter/weights = PackedFloat32Array(20, 80, 50, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/numberOfSegments = 3
 
-[node name="Control" type="Control" unique_id=285697308 node_paths=PackedStringArray("startingLabel")]
+[node name="Wheel" type="Control" unique_id=285697308 node_paths=PackedStringArray("startingLabel")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

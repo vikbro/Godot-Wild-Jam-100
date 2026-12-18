@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://d3hdso75jw0mn" path="res://scene/winScreen.tscn" id="10_f6bub"]
 [ext_resource type="PackedScene" uid="uid://tswio0jxg6" path="res://scene/TODO-list.tscn" id="11_r3aus"]
 [ext_resource type="Script" uid="uid://c1nrdxu2ajo4b" path="res://scripts/debug_tool.gd" id="12_l37l5"]
+[ext_resource type="Script" uid="uid://dj4x3q7k6ostl" path="res://scripts/player_target.gd" id="player_target"]
 
 [sub_resource type="Gradient" id="Gradient_t585p"]
 interpolation_mode = 1
@@ -30,6 +31,9 @@ colors = PackedColorArray(1, 0, 0, 1, 1, 1, 1, 0, 1, 1, 1, 0)
 gradient = SubResource("Gradient_vg7sv")
 fill = 1
 fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_player"]
+radius = 50.0
 
 [sub_resource type="Gradient" id="Gradient_crmlf"]
 interpolation_mode = 1
@@ -84,6 +88,13 @@ fill_mode = 4
 texture_under = SubResource("GradientTexture2D_ripxc")
 texture_progress = SubResource("GradientTexture2D_t585p")
 script = ExtResource("4_vg7sv")
+
+[node name="PlayerTarget" type="Area2D" parent="." unique_id=1844602513 groups=["player"]]
+position = Vector2(-491, -250)
+script = ExtResource("player_target")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerTarget" unique_id=1272044816]
+shape = SubResource("CircleShape2D_player")
 
 [node name="TextureRect3" type="TextureRect" parent="." unique_id=724536461]
 texture_filter = 1
