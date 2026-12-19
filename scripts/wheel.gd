@@ -11,8 +11,8 @@ class SectionToWeight:
 	var label:Label
 	
 	func _init(section_:Section, weight_:float, color_:Color,strength_:int = 10):
-		strength = strength_
 		section = section_
+		section.strength = strength_
 		weight = weight_
 		color = color_
 	
@@ -90,6 +90,7 @@ func FixWheel():
 	pass
 
 func AddNewSection(section:Section, weight:float, color:Color, strength:int = 1) -> void:
+	Player.instance.add_child(section)
 	allSections.append(SectionToWeight.new(section,weight,color, strength))
 	#NormalizeSections()
 	FixWheel()
@@ -126,7 +127,7 @@ func _physics_process(delta: float) -> void:
 			currentSpeed=0
 			var section:SectionToWeight = NormalizeAndFindSection()
 			canSpin = true;
-			section.section.Selected(section.strength)
+			section.section.Selected()
 
 func CalculateAcceleration() ->float:
 	return -maxSpeed/timeToSpinFor
@@ -172,6 +173,8 @@ func DoubleSections():
 	var sectionsToCopy = allSections.size()
 	
 	for index:int in range(sectionsToCopy):
+		if allSections[index].section is Popularity:
+			continue
 		AddNewSection(allSections[index].section,allSections[index].weight,allSections[index].color,10)
 	
 
@@ -214,3 +217,15 @@ func size()->int:
 
 func getNextTexture():
 	return textures[size()%5]
+
+func Lose():
+	%WinScreen.startMenu(false)
+
+func boostSectionStrength(section:Section, amount:float):
+	
+	for sectionInfo in allSections:
+		
+		if(sectionInfo.section == section):
+			sectionInfo.section.strength += amount
+	
+	FixWheel()

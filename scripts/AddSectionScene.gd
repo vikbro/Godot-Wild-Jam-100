@@ -6,13 +6,16 @@ const weight:float = 0.2
 
 var allAvaliableSectionTypes: Array[Section]=[
 	EnemyTurnSection.new(),
-	Split.new(),
-	DamageSelf.new(),
 	Heal.new(),
-	DamageAllEnemies.new()
+	DamageAllEnemies.new(),
+	Bomb.new(),
+	TurnHPIntoBlock.new()
 ]
 
 func start():
+	for display:section_display in displays:
+		display.visible = true
+		
 	var heal:Section = Heal.new();
 	var dmgAll:Section = DamageAllEnemies.new();
 	
@@ -28,7 +31,7 @@ func start():
 
 func Choose(section_:Section) ->void:
 	for display:section_display in displays:
-		display.queue_free()
+		display.visible = false
 	
 	Wheel.instance.AddNewSectionByPercentage(section_, weight, Color.RED,10)
 

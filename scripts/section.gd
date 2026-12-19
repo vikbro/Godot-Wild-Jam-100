@@ -2,13 +2,15 @@ class_name Section
 
 extends Node
 
+var strength:int
+
 func GetTooltipText():
 	return "this is an effect"
 
 func GetName()->String:
 	return "noSectionType"
 
-func Selected(strength:int)->void:
+func Selected()->void:
 	pass
 
 ## Lets the player click an enemy. Draws the target selector arc from the

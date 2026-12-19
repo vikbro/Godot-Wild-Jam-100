@@ -5,6 +5,6 @@ extends listOption
 func setUp():
 	checkBox.text = "Boost section size"
 
-func chosen():
+func chosen(): 
 	changeWeight.shouldWork = true;
 	optionChosen.emit(self)

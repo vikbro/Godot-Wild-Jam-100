@@ -3,12 +3,12 @@ class_name DealDamage
 extends Section
 
 func GetName()->String:
-	return "DMG"
+	return "deal " + str(strength) + " damage"
 	
 func GetTooltipText():
-	return "deals some? damage"
+	return "deals 5 damage"
 
-func Selected(strength:int)->void:
+func Selected()->void:
 	var enemy:Enemy = await ChooseTarget();
 	enemy.take_damage(strength);
 	pass

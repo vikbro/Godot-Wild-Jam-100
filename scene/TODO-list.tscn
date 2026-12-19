@@ -12,29 +12,10 @@
 [ext_resource type="Resource" uid="uid://dpoc8i4b2rhgk" path="res://battleInfo/tax collectors.tres" id="10_6iy7u"]
 [ext_resource type="PackedScene" uid="uid://djwstdi7jwv4a" path="res://scene/battle_list_option.tscn" id="10_o6f2d"]
 [ext_resource type="PackedScene" uid="uid://dj0r2dc3t4kys" path="res://scene/Enemy/enemy.tscn" id="11_efe70"]
+[ext_resource type="PackedScene" uid="uid://b6fr587w00hes" path="res://scene/ModifyPlaces/BoostStrength.tscn" id="16_psifc"]
 [ext_resource type="Texture2D" uid="uid://b5rdba1b16u7s" path="res://sprites/todo/todo_left.png" id="left_tex"]
 [ext_resource type="Texture2D" uid="uid://cstetmmwjt1a8" path="res://sprites/todo/todo_right.png" id="right_tex"]
 [ext_resource type="Theme" uid="uid://nfif8egbj2ls" path="res://custom_resources/todo_theme.tres" id="todo_theme"]
-
-[sub_resource type="Gradient" id="Gradient_t585p"]
-interpolation_mode = 1
-offsets = PackedFloat32Array(0, 0.66533864)
-colors = PackedColorArray(0, 0, 0, 1, 1, 1, 1, 0)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_7ct6c"]
-gradient = SubResource("Gradient_t585p")
-fill = 1
-fill_from = Vector2(0.5, 0.5)
-
-[sub_resource type="Gradient" id="Gradient_vg7sv"]
-interpolation_mode = 1
-offsets = PackedFloat32Array(0.011952192, 0.6015936, 0.87250996)
-colors = PackedColorArray(1, 0, 0, 1, 1, 1, 1, 0, 1, 1, 1, 0)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_g1qw4"]
-gradient = SubResource("Gradient_vg7sv")
-fill = 1
-fill_from = Vector2(0.5, 0.5)
 
 [node name="TodoList" type="Node2D" unique_id=1731320824 node_paths=PackedStringArray("sectionsStartingPosition")]
 script = ExtResource("1_nf65n")
@@ -264,6 +245,9 @@ wheelRadius = 250.0
 [node name="AddSectionScene" parent="." unique_id=241000573 instance=ExtResource("5_534iy")]
 unique_name_in_owner = true
 position = Vector2(3100, 0)
+
+[node name="BoostStrength" parent="." unique_id=293605881 instance=ExtResource("16_psifc")]
+unique_name_in_owner = true
 
 [node name="newSectionPosition" type="Node2D" parent="." unique_id=767125091]
 unique_name_in_owner = true

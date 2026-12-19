@@ -8,5 +8,5 @@ func GetTooltipText():
 func GetName()->String:
 	return "POPULARITY"
 
-func Selected(strength:int)->void:
+func Selected()->void:
 	pass

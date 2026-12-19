@@ -8,7 +8,7 @@ func GetTooltipText():
 func GetName()->String:
 	return "Slash"
 
-func Selected(strength:int)->void:
+func Selected()->void:
 	var enemies = get_tree().get_nodes_in_group("enemies")
 	for enemy : Enemy in enemies:
 		enemy.take_damage(strength)

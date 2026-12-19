@@ -15,7 +15,7 @@ func set_player_stats(value : PlayerStats) ->void:
 
 func updateVisuals():
 	if stats.health <= 0:
-		%WinScreen.startMenu(false)
+		Wheel.instance.Lose()
 		pass
 	
 	Healthbar.SetValue(stats.health)

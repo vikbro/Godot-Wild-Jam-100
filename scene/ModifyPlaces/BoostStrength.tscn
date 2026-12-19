@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://b6fr587w00hes"]
+
+[ext_resource type="Script" uid="uid://dnwpb02tmorli" path="res://scripts/change_weight.gd" id="1_01ddy"]
+[ext_resource type="Script" uid="uid://ctrkgx518j7q0" path="res://scripts/modifiers/boostSectionStrength.gd" id="2_nl7o5"]
+
+[node name="BoostStrength" type="Node2D" unique_id=293605881 node_paths=PackedStringArray("wheelModifier")]
+script = ExtResource("1_01ddy")
+wheelModifier = NodePath("BoostStrengthOfSection")
+
+[node name="BoostStrengthOfSection" type="Node" parent="." unique_id=2145442078]
+script = ExtResource("2_nl7o5")
+amount = 2.0
+metadata/_custom_type_script = "uid://ctrkgx518j7q0"

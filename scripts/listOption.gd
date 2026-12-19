@@ -5,6 +5,7 @@ extends CenterContainer
 signal optionChosen(option:listOption)
 
 @export var changeWeight:modyfyingMenu
+@export var changeStrength:modyfyingMenu
 @export var addSectionObject:Node2D
 @export var checkBox:CheckBox
 @export var sectionsPosition:Vector2

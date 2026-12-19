@@ -8,5 +8,5 @@ func GetTooltipText():
 func GetName()->String:
 	return "Heal"
 
-func Selected(strength:int)->void:
+func Selected()->void:
 	Player.instance.stats.heal(strength)

@@ -2,8 +2,9 @@ extends VBoxContainer
 
 var allAvaliableOptions:Array[listOption] = [
 	BoostSection.new(),
+	BoostStrength.new(),
 	HealPlayerOption.new(),
-	ChooseNewSection.new()
+	ChooseNewSection.new(),
 ]
 @export var numberOfOption:int
 @export var disabledCross:Texture2D
@@ -29,6 +30,7 @@ func start() -> void:
 		option.changeWeight = %ChangeWeight
 		option.addSectionObject = %AddSectionScene
 		option.sectionsPosition = %newSectionPosition.global_position
+		option.changeStrength = %BoostStrength;
 		
 		var checkBox := CheckBox.new()
 		checkBox.button_down.connect(option.chosen)
