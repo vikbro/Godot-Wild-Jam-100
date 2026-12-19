@@ -11,8 +11,9 @@ func GetName()->String:
 func Selected(strength:int)->void:
 	pass
 
-## Lets the player click an enemy. Draws the target selector arc from the
-## centre of the wheel to the mouse until an enemy is clicked.
+func GetEffectText(strength:int)->String:
+	return GetName()
+
 func ChooseTarget() -> Enemy:
 	Wheel.Lock()   # no new spin while aiming
 	Events.target_aim_started.emit(Wheel.instance.center())

@@ -19,6 +19,7 @@ func start() -> void:
 		option.checkBox.text = info.name;
 
 func optionPicked(option:battle_list_option):
+	#tuk moga da kaja na marto edin trik s unique
 	$"../../../../../..".close()
 	
 	for enemy in option.battleInfo.enemies:

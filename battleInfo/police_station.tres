@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://da3u6107w3pen" path="res://custom_resources/enemy_stats.gd" id="1_wh6a1"]
 [ext_resource type="Script" uid="uid://b2ntx3pdovo56" path="res://scene/battleInfo/battleInfo.gd" id="2_eow4u"]
-[ext_resource type="Resource" uid="uid://dtri8vvrelkpr" path="res://enemies/test/police_officer.tres" id="2_s6j14"]
+[ext_resource type="Resource" uid="uid://b0gs0e4alxswg" path="res://enemies/police_officer/police_enemy.tres" id="2_s6j14"]
 
 [resource]
 script = ExtResource("2_eow4u")

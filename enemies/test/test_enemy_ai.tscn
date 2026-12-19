@@ -12,11 +12,17 @@ script = ExtResource("1_e3qdy")
 script = ExtResource("2_me3p6")
 type = 1
 chance_weight = 1
+display_name = "Attack"
+display_color = Color(1, 0.36, 0.32, 1)
 
 [node name="BlockAction" type="Node" parent="." unique_id=590461762]
 script = ExtResource("3_g1o0s")
 type = 1
 chance_weight = 1
+display_name = "Block"
+display_color = Color(0.45, 0.72, 1, 1)
 
 [node name="MegaBlockAction" type="Node" parent="." unique_id=1419833580]
 script = ExtResource("4_uoemu")
+display_name = "Mega block"
+display_color = Color(1, 0.82, 0.3, 1)

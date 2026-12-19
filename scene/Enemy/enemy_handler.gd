@@ -18,14 +18,17 @@ func reset_enemy_actions() -> void:
 
 func start_turn() -> void:
 	if get_child_count() == 0:
+		Events.enemy_turn_ended.emit()   # nothing to do: hand the turn straight back
 		return
 	
+	Wheel.Lock()   # no spinning while the enemies act
 	var first_enemy: Enemy = get_child(0) as Enemy
 	first_enemy.do_turn()
 
 func _on_enemy_action_complete(enemy: Enemy) -> void:
 	if enemy.get_index() == get_child_count() - 1:
 		reset_enemy_actions()   # pick (and show) each enemy's next move
+		Wheel.Unlock()
 		Events.enemy_turn_ended.emit()
 		return
 	
