@@ -68,6 +68,21 @@ text = "Taxman"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="IntentLabel" type="Label" parent="." unique_id=1683305927]
+unique_name_in_owner = true
+z_index = 1
+offset_left = -250.0
+offset_top = -211.0
+offset_right = 250.0
+offset_bottom = -131.0
+pivot_offset = Vector2(250, 40)
+theme_override_colors/font_outline_color = Color(0.165, 0.094, 0.125, 1)
+theme_override_constants/outline_size = 14
+theme_override_font_sizes/font_size = 52
+text = "Attack"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="StatsUI" parent="." unique_id=1587803257 instance=ExtResource("3_mhnji")]
 offset_left = -163.0
 offset_top = 89.0

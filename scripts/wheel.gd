@@ -127,7 +127,8 @@ func _physics_process(delta: float) -> void:
 			currentSpeed=0
 			var section:SectionToWeight = NormalizeAndFindSection()
 			canSpin = true;
-			section.section.Selected()
+			Events.player_effect_played.emit(section.section.GetEffectText(section.strength), section.color)
+			section.section.Selected(section.strength)
 
 func CalculateAcceleration() ->float:
 	return -maxSpeed/timeToSpinFor

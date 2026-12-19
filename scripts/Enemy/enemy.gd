@@ -10,12 +10,16 @@ const ARROW_OFFSET := 5
 @export var hit_punch := 1.08
 @export var death_time := 0.35
 
+@export_group("Turn")
+@export var announce_time := 0.8
+
 @onready var animation_node: Node = $AnimationNode
 @onready var canvas_group: CanvasGroup = %CanvasGroup
 @onready var silhoutte: Sprite2D = %Silhoutte
 @onready var silhoutte_outline: Sprite2D = %SilhoutteOutline
 @onready var character_art: Sprite2D = %CharacterArt
 @onready var name_label: Label = %NameLabel
+@onready var intent_label: Label = %IntentLabel
 @onready var arrow: Sprite2D = $Arrow
 @onready var stats_ui: StatsUI = $StatsUI
 
@@ -28,7 +32,18 @@ var current_action: EnemyAction: set = set_current_action
 
 func set_current_action(value : EnemyAction ) -> void:
 	current_action = value
-	pass
+	update_intent()
+
+
+## Shows the next move above the enemy (text + colour come from the action).
+func update_intent() -> void:
+	if not is_node_ready():
+		return
+	intent_label.visible = current_action != null
+	if current_action:
+		intent_label.text = current_action.display_name
+		intent_label.modulate = current_action.display_color
+		intent_label.scale = Vector2.ONE
 
 func EXPLODE():
 	take_damage(10000000000000);
@@ -88,7 +103,27 @@ func do_turn() -> void:
 		Events.enemy_action_complete.emit.call_deferred(self)
 		return
 	
+	await announce_action()
+	if _dying or not current_action:
+		Events.enemy_action_complete.emit.call_deferred(self)
+		return
 	current_action.perform_action()
+
+
+## Pops the move up above the enemy and plays a short wind-up shake, then
+## waits so the player can read it before the enemy acts.
+func announce_action() -> void:
+	var pop := create_tween()
+	intent_label.scale = Vector2.ONE * 0.6
+	pop.tween_property(intent_label, "scale", Vector2.ONE * 1.5, 0.35) \
+		.set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
+
+	var shake := create_tween()
+	for offset in [-14.0, 12.0, -10.0, 8.0, -4.0, 0.0]:
+		shake.tween_property(canvas_group, "position:x", offset, announce_time * 0.08)
+
+	await get_tree().create_timer(announce_time).timeout
+	create_tween().tween_property(intent_label, "scale", Vector2.ONE, 0.2)
 
 func update_action() -> void:
 	if not enemy_action_picker:
