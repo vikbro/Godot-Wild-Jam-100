@@ -61,8 +61,7 @@ _data = {
 [node name="AddSectionScene" type="Node2D" unique_id=241000573 node_paths=PackedStringArray("displays")]
 scale = Vector2(0.5, 0.5)
 script = ExtResource("1_cx87f")
-
-displays = [NodePath("SectionDisplay"), NodePath("SectionDisplay2"), NodePath("SectionDisplay3")]
+displays = [NodePath("Orbit/Path/Follow1/SectionDisplay"), NodePath("Orbit/Path/Follow2/SectionDisplay2"), NodePath("Orbit/Path/Follow3/SectionDisplay3")]
 strength = 15
 
 [node name="Orbit" type="Node2D" parent="." unique_id=1532904118]

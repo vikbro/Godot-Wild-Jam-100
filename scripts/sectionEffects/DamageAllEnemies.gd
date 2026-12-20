@@ -6,7 +6,7 @@ func GetTooltipText():
 	return "deals damage to all enemies"
 	
 func GetName()->String:
-	return "Slash"
+	return "Slash" + str(strength)
 
 func Selected()->bool:
 	var enemies = EnemyHandler.instance.getEnemies()
