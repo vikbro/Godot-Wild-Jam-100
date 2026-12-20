@@ -16,10 +16,10 @@ var hardBlock:int
 var bombStacks:int : set = set_bomb_stacks
 
 func addBombStacks(value:int):
-	bombStacks+= value;
+	bombStacks += value;
 
 func set_bomb_stacks(value:int):
-	if value>MAX_BOMBS:
+	if value >= MAX_BOMBS:
 		explode.emit()
 		return
 	bombStacks = value

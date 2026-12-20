@@ -27,15 +27,12 @@ func _ready() -> void:
 	Wheel.instance.AddNewSection(popularity, 2, Color.RED)
 	#Wheel.instance.AddNewSection(enemyTurn, 140, Color.RED)
 
-
 func _on_button_pressed() -> void:
 	Wheel.instance.Spin()
 	pass # Replace with function body.
 
-
 func _on_enemy_turn_started() -> void:
 	spin_button.disabled = true
-
 
 func _on_enemy_turn_ended() -> void:
 	spin_button.disabled = false

@@ -2,6 +2,7 @@ extends Node2D
 class_name EnemyHandler
 
 @export var enemyPositions:Array[Node2D]
+@export var turn_start_delay := 2
 
 ## Enemies still to act this turn. Built when the turn starts, so enemies that
 ## die mid-turn are skipped and enemies spawned mid-turn act next turn.
@@ -25,6 +26,8 @@ func reset_enemy_actions() -> void:
 		enemy.update_action()
 
 func start_turn() -> void:
+	
+	
 	_turn_queue.clear()
 	for child in get_children():
 		var enemy := child as Enemy
@@ -36,7 +39,12 @@ func start_turn() -> void:
 		return
 	
 	_in_turn = true
-	Wheel.Lock()   # no spinning while the enemies act
+	Wheel.Lock()   # no spinning while the enemies act (or during the pause)
+	
+	Events.player_effect_played.emit("Enemy turn", Color(1, 0.36, 0.32))
+	
+	if turn_start_delay > 0.0:
+		await get_tree().create_timer(turn_start_delay, false).timeout
 	_next_enemy()
 
 ## The argument may be a freed enemy (one that died during its own move),

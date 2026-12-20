@@ -128,6 +128,7 @@ position = Vector2(904, 251)
 
 [node name="DEBUG TOOL" type="CanvasLayer" parent="." unique_id=1627953467 node_paths=PackedStringArray("todo_list")]
 layer = 3
+visible = false
 script = ExtResource("12_l37l5")
 todo_list = NodePath("../TodoList")
 

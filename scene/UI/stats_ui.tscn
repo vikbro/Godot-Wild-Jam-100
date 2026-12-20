@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://da5hbbp311mhy" path="res://scripts/UI/stats_ui.gd" id="1_omk4d"]
 [ext_resource type="Material" uid="uid://b5h7i7hb5mnd8" path="res://custom_resources/pattern_block.tres" id="pattern_block"]
+[ext_resource type="Material" path="res://custom_resources/pattern_explosion.tres" id="pattern_explosion"]
 [ext_resource type="Material" uid="uid://bh333foly40q4" path="res://custom_resources/pattern_health.tres" id="pattern_health"]
 [ext_resource type="Texture2D" uid="uid://frer4et0fm6g" path="res://sprites/status_progress.png" id="ring"]
 
@@ -9,8 +10,8 @@
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -115.0
-offset_right = 115.0
+offset_left = -175.0
+offset_right = 175.0
 offset_bottom = 100.0
 grow_horizontal = 2
 size_flags_horizontal = 4
@@ -74,5 +75,34 @@ theme_override_colors/font_outline_color = Color(0.165, 0.094, 0.125, 1)
 theme_override_constants/outline_size = 10
 theme_override_font_sizes/font_size = 30
 text = "10"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Bomb" type="TextureProgressBar" parent="." unique_id=1749228615]
+material = ExtResource("pattern_explosion")
+custom_minimum_size = Vector2(110, 100)
+layout_mode = 2
+mouse_filter = 2
+max_value = 10.0
+step = 0.0
+value = 3.0
+fill_mode = 4
+texture_under = ExtResource("ring")
+texture_progress = ExtResource("ring")
+tint_under = Color(0.2, 0.2, 0.25, 0.85)
+
+[node name="BombLabel" type="Label" parent="Bomb" unique_id=1206571394]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.95, 0.85, 1)
+theme_override_colors/font_outline_color = Color(0.165, 0.094, 0.125, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 30
+text = "3"
 horizontal_alignment = 1
 vertical_alignment = 1
