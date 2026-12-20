@@ -45,7 +45,11 @@ func update_intent() -> void:
 		intent_label.modulate = current_action.display_color
 		intent_label.scale = Vector2.ONE
 
+#const BOMB_BURST := preload("res://scene/fx/bomb_burst.tscn")
+const BOMB_BURST = preload("uid://bg0bxn3y6n4qh")
+
 func EXPLODE():
+	ParticleBurst.spawn(BOMB_BURST, get_tree(), global_position)
 	take_damage(10000000000000);
 
 func set_enemy_stat(value : EnemyStats) ->void:
