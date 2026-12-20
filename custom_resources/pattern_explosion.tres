@@ -1,6 +1,6 @@
-[gd_resource type="ShaderMaterial" format=3]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://cn4vpfag1vvwo"]
 
-[ext_resource type="Texture2D" path="res://sprites/tiled_textures/tiled_texture_10_explosion.png" id="pattern_tex"]
+[ext_resource type="Texture2D" uid="uid://cswv5rodfuu2p" path="res://sprites/tiled_textures/tiled_texture_10_explosion.png" id="pattern_tex"]
 [ext_resource type="Shader" uid="uid://j4sv8ei74vv5" path="res://shaders/world_pattern.gdshader" id="shader"]
 
 [resource]
