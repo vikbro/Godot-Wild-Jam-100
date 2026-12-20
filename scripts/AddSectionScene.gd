@@ -5,7 +5,6 @@ extends Node2D
 const weight:float = 0.2
 
 var allAvaliableSectionTypes: Array[Section]=[
-	EnemyTurnSection.new(),
 	Heal.new(),
 	DamageAllEnemies.new(),
 	Bomb.new(),

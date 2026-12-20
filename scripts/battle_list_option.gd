@@ -11,4 +11,5 @@ func _on_check_box_button_down() -> void:
 	if not listOption.canEnterBattle:
 		$CheckBox.button_pressed = false;
 		return
+	Wheel.Unlock()
 	pressed.emit(self) # Replace with function body.
