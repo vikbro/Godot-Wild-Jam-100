@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BattleInfo" format=3 uid="uid://b6mhyl4qio81e"]
+
+[ext_resource type="Script" uid="uid://da3u6107w3pen" path="res://custom_resources/enemy_stats.gd" id="1_slt41"]
+[ext_resource type="Resource" uid="uid://cn5c8kn05hr0f" path="res://enemies/taxman/taxman_enemy.tres" id="2_ebj3v"]
+[ext_resource type="Script" uid="uid://b2ntx3pdovo56" path="res://scene/battleInfo/battleInfo.gd" id="2_i0a8m"]
+[ext_resource type="Resource" uid="uid://6jt7fju52x5c" path="res://enemies/lawyer/lawyer_enemy.tres" id="3_tg3bj"]
+[ext_resource type="Resource" uid="uid://mwro12p88d53" path="res://enemies/ceo/ceo_enemy.tres" id="4_841lp"]
+
+[resource]
+script = ExtResource("2_i0a8m")
+enemies = Array[ExtResource("1_slt41")]([ExtResource("2_ebj3v"), ExtResource("3_tg3bj"), ExtResource("4_841lp")])
+name = "FUCK THE SYSTEM"
+metadata/_custom_type_script = "uid://b2ntx3pdovo56"

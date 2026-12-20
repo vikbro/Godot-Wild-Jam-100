@@ -23,7 +23,7 @@ func _ready() -> void:
 	#Player.instance.add_child(enemyTurn)
 	
 	Wheel.instance.AddNewSection(dmgAll, 20, Color.BLUE, 20)
-	Wheel.instance.AddNewSection(heal, 20, Color.RED, 5)
+	Wheel.instance.AddNewSection(heal, 2, Color.RED, 5)
 	Wheel.instance.AddNewSection(popularity, 2, Color.RED)
 	#Wheel.instance.AddNewSection(enemyTurn, 140, Color.RED)
 

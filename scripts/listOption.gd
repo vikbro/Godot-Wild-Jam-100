@@ -25,4 +25,3 @@ func reverse():
 
 func Off():
 	checkBox.disabled = true;
-	checkBox.button_pressed = true

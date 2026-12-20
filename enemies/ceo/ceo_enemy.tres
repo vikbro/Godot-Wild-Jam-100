@@ -13,5 +13,5 @@ silhouette = ExtResource("silhouette")
 silhouette_material = ExtResource("5_murqy")
 character_art = ExtResource("2_murqy")
 ai = ExtResource("ai")
-max_health = 120
+max_health = 45
 metadata/_custom_type_script = "uid://da3u6107w3pen"

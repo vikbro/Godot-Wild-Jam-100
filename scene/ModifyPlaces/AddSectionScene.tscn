@@ -7,6 +7,7 @@
 scale = Vector2(0.5, 0.5)
 script = ExtResource("1_cx87f")
 displays = [NodePath("SectionDisplay"), NodePath("SectionDisplay2"), NodePath("SectionDisplay3")]
+strength = 15
 
 [node name="SectionDisplay" parent="." unique_id=1065506027 instance=ExtResource("3_anayd")]
 scale = Vector2(0.5, 0.5)

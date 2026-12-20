@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://d0xwcy7lp8yig" path="res://sprites/lawyer/lawyer_art.png" id="2_q71tw"]
 [ext_resource type="Material" uid="uid://cd4vgt0qdyn0n" path="res://custom_resources/pattern_enemy.tres" id="5_q71tw"]
-[ext_resource type="PackedScene" path="res://enemies/lawyer/lawyer_ai.tscn" id="ai"]
+[ext_resource type="PackedScene" uid="uid://ssu4qmdljkws" path="res://enemies/lawyer/lawyer_ai.tscn" id="ai"]
 [ext_resource type="Texture2D" uid="uid://cwydomx3ppf4" path="res://sprites/lawyer/lawyer_silhoutte.png" id="silhouette"]
 [ext_resource type="Script" uid="uid://da3u6107w3pen" path="res://custom_resources/enemy_stats.gd" id="stats"]
 
@@ -13,5 +13,5 @@ silhouette = ExtResource("silhouette")
 silhouette_material = ExtResource("5_q71tw")
 character_art = ExtResource("2_q71tw")
 ai = ExtResource("ai")
-max_health = 100
+max_health = 50
 metadata/_custom_type_script = "uid://da3u6107w3pen"

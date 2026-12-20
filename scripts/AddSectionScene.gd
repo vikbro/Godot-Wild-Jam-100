@@ -1,6 +1,7 @@
 extends Node2D
 
 @export var displays: Array[section_display]
+@export var strength:int
 
 const weight:float = 0.2
 
@@ -39,7 +40,7 @@ func Choose(section_:Section) ->void:
 	for display:section_display in displays:
 		display.visible = false
 	
-	Wheel.instance.AddNewSectionByPercentage(section_, weight, Color.RED,10)
+	Wheel.instance.AddNewSectionByPercentage(section_, weight, Color.RED,strength)
 	listOption.canEnterBattle = true;
 
 func getNextTexture() -> Texture2D:

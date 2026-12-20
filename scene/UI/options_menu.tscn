@@ -10,7 +10,7 @@
 [ext_resource type="Script" uid="uid://o1qft1ybyou8" path="res://scripts/UI/juicy_button.gd" id="juicy"]
 [ext_resource type="Script" uid="uid://ch3w8fiken031" path="res://scripts/UI/options_menu.gd" id="options"]
 [ext_resource type="Material" uid="uid://bwhg02tnwa88l" path="res://custom_resources/pattern_olive.tres" id="pattern_olive"]
-[ext_resource type="Material" path="res://custom_resources/pattern_wine.tres" id="pattern_wine"]
+[ext_resource type="Material" uid="uid://tu5ooc5mtski" path="res://custom_resources/pattern_wine.tres" id="pattern_wine"]
 [ext_resource type="Texture2D" uid="uid://jsat7vod102t" path="res://sprites/tiled_textures/tiled_texture_2.png" id="tex_rust"]
 
 [sub_resource type="Gradient" id="Gradient_vignette"]
@@ -151,9 +151,9 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -130.0
-offset_top = -124.0
+offset_top = -108.0
 offset_right = 130.0
-offset_bottom = -44.0
+offset_bottom = -28.0
 grow_horizontal = 2
 grow_vertical = 0
 pivot_offset = Vector2(130, 40)

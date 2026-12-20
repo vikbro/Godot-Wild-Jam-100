@@ -6,12 +6,15 @@
 [ext_resource type="PackedScene" uid="uid://xjji5odjeuh7" path="res://scene/ModifyPlaces/AddSectionScene.tscn" id="5_534iy"]
 [ext_resource type="Texture2D" uid="uid://blbsn3iuq67d2" path="res://sprites/cross_mark.png" id="6_ra4kj"]
 [ext_resource type="Script" uid="uid://bpuqnmne4v8u" path="res://scripts/battle_section.gd" id="7_7ct6c"]
+[ext_resource type="Resource" uid="uid://mb23fw5wtfqa" path="res://battleInfo/court.tres" id="8_kb8mo"]
 [ext_resource type="Script" uid="uid://b2ntx3pdovo56" path="res://scene/battleInfo/battleInfo.gd" id="8_pn5ap"]
 [ext_resource type="Resource" uid="uid://dcld6f8ow1umi" path="res://battleInfo/HUGE company.tres" id="8_psifc"]
 [ext_resource type="Resource" uid="uid://c5fsk2yx337gg" path="res://battleInfo/police_station.tres" id="9_ju84w"]
+[ext_resource type="Resource" uid="uid://b6mhyl4qio81e" path="res://battleInfo/FUCK THE SYSTEM.tres" id="9_q6yky"]
 [ext_resource type="Resource" uid="uid://dpoc8i4b2rhgk" path="res://battleInfo/tax collectors.tres" id="10_6iy7u"]
 [ext_resource type="PackedScene" uid="uid://djwstdi7jwv4a" path="res://scene/battle_list_option.tscn" id="10_o6f2d"]
 [ext_resource type="PackedScene" uid="uid://dj0r2dc3t4kys" path="res://scene/Enemy/enemy.tscn" id="11_efe70"]
+[ext_resource type="Resource" uid="uid://c2haw88pmx2at" path="res://battleInfo/security.tres" id="12_3qdwy"]
 [ext_resource type="PackedScene" uid="uid://b6fr587w00hes" path="res://scene/ModifyPlaces/BoostStrength.tscn" id="16_psifc"]
 [ext_resource type="Texture2D" uid="uid://b5rdba1b16u7s" path="res://sprites/todo/todo_left.png" id="left_tex"]
 [ext_resource type="Texture2D" uid="uid://cstetmmwjt1a8" path="res://sprites/todo/todo_right.png" id="right_tex"]
@@ -139,7 +142,7 @@ text = "Battle pick"
 [node name="BattleSection" type="VBoxContainer" parent="UI/Panels/LeftPanel/Content/Tasks" unique_id=2088627484]
 layout_mode = 2
 script = ExtResource("7_7ct6c")
-allBattles = Array[ExtResource("8_pn5ap")]([ExtResource("8_psifc"), ExtResource("9_ju84w"), ExtResource("10_6iy7u")])
+allBattles = Array[ExtResource("8_pn5ap")]([ExtResource("8_kb8mo"), ExtResource("9_q6yky"), ExtResource("8_psifc"), ExtResource("9_ju84w"), ExtResource("12_3qdwy"), ExtResource("10_6iy7u")])
 battleListScene = ExtResource("10_o6f2d")
 enemyScene = ExtResource("11_efe70")
 

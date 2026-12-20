@@ -1,10 +1,10 @@
 extends VBoxContainer
 
 var allAvaliableOptions:Array[listOption] = [
+	ChooseNewSection.new(),
 	BoostSection.new(),
 	BoostStrength.new(),
 	HealPlayerOption.new(),
-	ChooseNewSection.new(),
 ]
 @export var numberOfOption:int
 @export var disabledCross:Texture2D
@@ -13,16 +13,22 @@ var allOptions:Array[listOption] = []
 
 func Lock(choice:listOption):
 	for option in allOptions:
-		if not choice == option:
-			option.Off()
+		option.Off()
 
 func start() -> void:
 	for child in self.get_children():
 		child.queue_free()
 	allOptions.clear()
 	
-	for temp in allAvaliableOptions:
-		var option:listOption  = temp.duplicate()
+	var chosenAlready:Array[listOption] = []
+	
+	for i:int in range(2):
+		var option:listOption  = allAvaliableOptions.pick_random()
+		
+		chosenAlready.append(option)
+		allAvaliableOptions.erase(option)
+		
+		option = option.duplicate()
 		
 		self.add_child(option)
 		allAvaliableOptions.erase(option)
@@ -43,3 +49,5 @@ func start() -> void:
 		option.setUp()
 		
 		allOptions.append(option)
+	
+	allAvaliableOptions += chosenAlready

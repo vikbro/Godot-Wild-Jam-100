@@ -9,7 +9,8 @@ script = ExtResource("picker")
 
 [node name="SueAction" type="Node" parent="." unique_id=1500227407]
 script = ExtResource("sue")
-section_weight = 20.0
+self_damage = 10
+section_weight = 0.08
 display_name = "Lawsuit!"
 display_color = Color(0.8, 0.5, 1, 1)
 
