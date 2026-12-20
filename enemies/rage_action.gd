@@ -25,7 +25,7 @@ func perform_action() -> void:
 		tween.tween_callback(_hit.bind(victim))
 		tween.tween_interval(hit_pause)
 	tween.tween_property(enemy, "global_position", start, hop_time)
-	tween.tween_callback(_hit_self)
+	#tween.tween_callback(_hit_self)
 
 func _strike_spot(victim: Node2D, from: Vector2) -> Vector2:
 	if victim == target:
@@ -42,10 +42,10 @@ func _hit(victim) -> void:
 		return
 	_damage(victim)
 
-func _hit_self() -> void:
-	_damage(enemy)
-
-	finish(0.6)
+#func _hit_self() -> void:
+#	_damage(enemy)
+#
+#	finish(0.6)
 
 func _damage(who: Node) -> void:
 	var effect := DamageEffect.new()

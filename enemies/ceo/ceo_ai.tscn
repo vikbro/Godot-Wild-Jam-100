@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://cqrnxb0bwuv0v" path="res://enemies/attack_action.gd" id="attack"]
 [ext_resource type="Resource" path="res://enemies/stockholder/stockholder_enemy.tres" id="stockholder_stats"]
 [ext_resource type="PackedScene" uid="uid://dj0r2dc3t4kys" path="res://scene/Enemy/enemy.tscn" id="enemy_scene"]
+[ext_resource type="PackedScene" path="res://scene/fx/money_burst.tscn" id="money_burst"]
 
 [node name="CeoAI" type="Node" unique_id=1766358331]
 script = ExtResource("picker")
@@ -27,6 +28,7 @@ chance_weight = 1
 display_name = "Fat Stack Block"
 display_color = Color(1, 0.82, 0.3, 1)
 block = 10
+particles = ExtResource("money_burst")
 
 [node name="SmallAttack" type="Node" parent="." unique_id=211354012]
 script = ExtResource("attack")

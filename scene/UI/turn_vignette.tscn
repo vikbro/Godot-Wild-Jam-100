@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://b116vjn1byuhb"]
+
+[ext_resource type="Script" uid="uid://cpx35vvoph2j1" path="res://scripts/UI/turn_vignette.gd" id="script"]
+
+[sub_resource type="Gradient" id="Gradient_vignette"]
+offsets = PackedFloat32Array(0.62, 0.88, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.45, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_vignette"]
+gradient = SubResource("Gradient_vignette")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1.15, 0.5)
+
+[node name="TurnVignette" type="CanvasLayer" unique_id=1620045287]
+layer = 2
+script = ExtResource("script")
+player_color = Color(0.25, 0.5499999, 1, 0.7647059)
+enemy_color = Color(1, 0.19999999, 0.19999999, 0.8156863)
+
+[node name="Vignette" type="TextureRect" parent="." unique_id=1117906543]
+modulate = Color(0.25, 0.55, 1, 0.4)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_vignette")
+expand_mode = 1

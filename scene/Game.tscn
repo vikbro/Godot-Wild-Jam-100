@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" path="res://scene/UI/effect_popup.tscn" id="effect_popup"]
 [ext_resource type="Script" uid="uid://dj4x3q7k6ostl" path="res://scripts/player_target.gd" id="player_target"]
 [ext_resource type="Script" uid="uid://owxjoaf2q4fk" path="res://scripts/UI/speed_toggle.gd" id="speed_toggle"]
+[ext_resource type="PackedScene" path="res://scene/UI/turn_vignette.tscn" id="turn_vignette"]
 
 [sub_resource type="Gradient" id="Gradient_t585p"]
 interpolation_mode = 1
@@ -184,6 +185,8 @@ script = ExtResource("13_64o46")
 
 [node name="SpeedToggle" type="CanvasLayer" parent="." unique_id=1395817642]
 layer = 4
+
+[node name="TurnVignette" parent="." unique_id=1386559740 instance=ExtResource("turn_vignette")]
 
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
 [connection signal="child_exiting_tree" from="EnemyHandler" to="EnemyHandler" method="_on_child_exiting_tree"]
