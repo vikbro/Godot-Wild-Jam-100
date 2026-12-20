@@ -44,7 +44,7 @@ vec4 GetTexturePixel(int index)
 	vec4 color;
 	//vec2 myUV = fragCoords.xy / vec2(textureSize(texture1, 0));
 	
-	int normalIndex = index%5;
+	int normalIndex = index%4;
 	switch(normalIndex)
 	{
 		case 0:
