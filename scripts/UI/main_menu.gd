@@ -1,6 +1,6 @@
 extends Control
 
-const GAME_SCENE := "res://scene/Game.tscn" # Here comes Wheel or whatever. ye
+const GAME_SCENE := "res://scene/tutorial.tscn" # Here comes Wheel or whatever. ye
 const OPTIONS_SCENE := "res://scene/UI/options_menu.tscn"
 
 @export var hover_orbit_speed := 0.15  

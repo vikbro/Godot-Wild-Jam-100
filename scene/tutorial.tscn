@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://d3lhulevqjamv"]
+
+[ext_resource type="Script" uid="uid://csmacdi1nw8kr" path="res://scene/AGEGEAGAEGE.gd" id="1_nvmt1"]
+[ext_resource type="Texture2D" uid="uid://tr1ga1njpxgn" path="res://sprites/bakground win.png" id="1_p31a4"]
+[ext_resource type="PackedScene" uid="uid://dwly352raq802" path="res://scene/UI/background.tscn" id="2_won01"]
+
+[node name="Tutorial" type="Node2D" unique_id=600211913]
+script = ExtResource("1_nvmt1")
+
+[node name="Background" parent="." unique_id=793917407 instance=ExtResource("2_won01")]
+
+[node name="Control" type="CenterContainer" parent="." unique_id=74667383]
+offset_left = -540.0
+offset_top = -290.0
+offset_right = 612.0
+offset_bottom = 358.0
+scale = Vector2(0.9362335, 0.87593013)
+
+[node name="CenterContainer" type="CenterContainer" parent="Control" unique_id=850643836]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="Control/CenterContainer" unique_id=558837178]
+custom_minimum_size = Vector2(1000, 600)
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_stretch_ratio = 0.0
+texture = ExtResource("1_p31a4")
+
+[node name="Button" type="Button" parent="Control/CenterContainer/TextureRect" unique_id=751045327]
+layout_mode = 0
+offset_left = 403.5812
+offset_top = 487.4563
+offset_right = 594.5812
+offset_bottom = 561.4563
+text = "Main Menu"
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Control/CenterContainer/TextureRect" unique_id=1825949949]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_left = 305.31512
+offset_top = 226.01991
+offset_right = 926.14594
+offset_bottom = 453.20697
+theme_override_font_sizes/normal_font_size = 33
+text = "Boost popularity over 50%
+modify the wheel
+defeat enemies
+GAMBLE GAMBLE GAMBLE"
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1085316730]
+
+[connection signal="pressed" from="Control/CenterContainer/TextureRect/Button" to="." method="_on_button_pressed"]
