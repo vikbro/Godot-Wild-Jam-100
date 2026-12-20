@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://0ge8m48uqj8g" path="res://sprites/police_officer/police_art.png" id="1_xy2hp"]
 [ext_resource type="Texture2D" uid="uid://ckdtapwev8ssf" path="res://sprites/police_officer/police_silhoutte.png" id="3_suc6n"]
 [ext_resource type="Material" uid="uid://cd4vgt0qdyn0n" path="res://custom_resources/pattern_enemy.tres" id="5_xyvx0"]
-[ext_resource type="PackedScene" path="res://enemies/police_officer/police_ai.tscn" id="own_ai"]
+[ext_resource type="PackedScene" uid="uid://baea2u548asdx" path="res://enemies/police_officer/police_ai.tscn" id="own_ai"]
 
 [resource]
 script = ExtResource("1_apldt")

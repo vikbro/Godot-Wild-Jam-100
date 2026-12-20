@@ -14,6 +14,7 @@
 [ext_resource type="AudioStream" uid="uid://uojvmmt0rwhk" path="res://sound/test4.mp3" id="13_msms8"]
 [ext_resource type="PackedScene" path="res://scene/UI/effect_popup.tscn" id="effect_popup"]
 [ext_resource type="Script" uid="uid://dj4x3q7k6ostl" path="res://scripts/player_target.gd" id="player_target"]
+[ext_resource type="Script" path="res://scripts/UI/speed_toggle.gd" id="speed_toggle"]
 
 [sub_resource type="Gradient" id="Gradient_t585p"]
 interpolation_mode = 1
@@ -165,6 +166,24 @@ offset_bottom = 1064.0
 stream = ExtResource("13_msms8")
 bus = &"Music"
 script = ExtResource("13_64o46")
+
+[node name="SpeedToggle" type="CanvasLayer" parent="." unique_id=1395817642]
+layer = 4
+
+[node name="Button" type="Button" parent="SpeedToggle" unique_id=1708822381]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -170.0
+offset_top = 60.0
+offset_right = -10.0
+offset_bottom = 100.0
+grow_horizontal = 0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+toggle_mode = true
+text = "Speed x1"
+script = ExtResource("speed_toggle")
 
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
 [connection signal="child_exiting_tree" from="EnemyHandler" to="EnemyHandler" method="_on_child_exiting_tree"]

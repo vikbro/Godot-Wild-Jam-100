@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://dm3fhm7ewa0y" path="res://sprites/stockholder/stockholder_art.png" id="2_jx8cn"]
 [ext_resource type="Material" uid="uid://cd4vgt0qdyn0n" path="res://custom_resources/pattern_enemy.tres" id="5_jx8cn"]
-[ext_resource type="PackedScene" path="res://enemies/stockholder/stockholder_ai.tscn" id="ai"]
+[ext_resource type="PackedScene" uid="uid://cylkilxbjqqi7" path="res://enemies/stockholder/stockholder_ai.tscn" id="ai"]
 [ext_resource type="Texture2D" uid="uid://cu1mi5bcan3cn" path="res://sprites/stockholder/stockholder_silhoutte.png" id="silhouette"]
 [ext_resource type="Script" uid="uid://da3u6107w3pen" path="res://custom_resources/enemy_stats.gd" id="stats"]
 
