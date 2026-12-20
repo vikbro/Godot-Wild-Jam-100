@@ -10,6 +10,6 @@ func GetName()->String:
 
 func Selected()->bool:
 	var enemy:Enemy = await ChooseTarget();
-	enemy.stats.addBombStacks(strength);
+	enemy.stats.addBombStacks(strength/10);
 	finished.emit()
 	return true
