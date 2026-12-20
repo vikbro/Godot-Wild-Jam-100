@@ -10,6 +10,8 @@
 [ext_resource type="PackedScene" uid="uid://d3hdso75jw0mn" path="res://scene/winScreen.tscn" id="10_f6bub"]
 [ext_resource type="PackedScene" uid="uid://tswio0jxg6" path="res://scene/TODO-list.tscn" id="11_r3aus"]
 [ext_resource type="Script" uid="uid://c1nrdxu2ajo4b" path="res://scripts/debug_tool.gd" id="12_l37l5"]
+[ext_resource type="Script" uid="uid://v0ssylt7tjut" path="res://scripts/music.gd" id="13_64o46"]
+[ext_resource type="AudioStream" uid="uid://uojvmmt0rwhk" path="res://sound/test4.mp3" id="13_msms8"]
 [ext_resource type="PackedScene" path="res://scene/UI/effect_popup.tscn" id="effect_popup"]
 [ext_resource type="Script" uid="uid://dj4x3q7k6ostl" path="res://scripts/player_target.gd" id="player_target"]
 
@@ -157,6 +159,11 @@ offset_top = 1064.0
 offset_bottom = 1064.0
 
 [node name="EffectPopup" parent="." unique_id=1067302545 instance=ExtResource("effect_popup")]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1935534485]
+stream = ExtResource("13_msms8")
+bus = &"Music"
+script = ExtResource("13_64o46")
 
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
 [connection signal="child_exiting_tree" from="EnemyHandler" to="EnemyHandler" method="_on_child_exiting_tree"]

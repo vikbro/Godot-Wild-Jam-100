@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://ddcc8e6u3abuk" path="res://sprites/tiled_textures/tiled_texture_1.png" id="6_p1poq"]
 [ext_resource type="Texture2D" uid="uid://jsat7vod102t" path="res://sprites/tiled_textures/tiled_texture_2.png" id="7_ph75b"]
 [ext_resource type="Texture2D" uid="uid://knwjcuvr3n2d" path="res://sprites/tiled_textures/tiled_texture_3.png" id="8_j235c"]
+[ext_resource type="AudioStream" uid="uid://c4cv7lx4pokng" path="res://sound/wheel_click.mp3" id="9_ph75b"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_f4ili"]
 shader = ExtResource("2_crmlf")
@@ -102,3 +103,7 @@ offset_bottom = 164.90714
 rotation = 0.41887903
 pivot_offset_ratio = Vector2(1, 0.5)
 text = "Deal DMG"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=667505776]
+stream = ExtResource("9_ph75b")
+bus = &"SFX"

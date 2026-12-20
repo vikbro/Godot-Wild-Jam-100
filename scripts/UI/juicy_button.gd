@@ -7,6 +7,7 @@ extends Button
 ## Delay for the pop-in when the menu opens. Set it to -1 to turn the pop-in off.
 @export var pop_in_delay := 0.0
 ## Moves the Label down while pressed, so the text sinks with the button.
+@export var buttonPressAudio:AudioStreamPlayer
 @export var label_press_offset := 4.0
 
 var _scale_tween: Tween
@@ -31,7 +32,7 @@ func _ready() -> void:
 	_start_wobble()
 
 func _on_focus_entered() -> void:
-#	Add SFX
+	print("here")
 	_tween_scale(hover_scale, 0.5, Tween.TRANS_ELASTIC)
 
 func _on_focus_exited() -> void:
@@ -50,7 +51,7 @@ func _on_button_up() -> void:
 		_tween_scale(hover_scale if has_focus() else 1.0, 0.4, Tween.TRANS_ELASTIC)
 
 func _on_pressed() -> void:
-#	Add SFX
+	buttonPressAudio.play()
 	_spinning = true
 	if _scale_tween:
 		_scale_tween.kill()

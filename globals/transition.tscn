@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://umpom2xkh13g" path="res://globals/transition.gd" id="1_script"]
 [ext_resource type="Shader" uid="uid://bwcwwmslae5sb" path="res://shaders/circle_transition.gdshader" id="2_shader"]
+[ext_resource type="AudioStream" uid="uid://s6f54do7jfjw" path="res://sound/swoosh.mp3" id="3_m2rsc"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_circle"]
 shader = ExtResource("2_shader")
@@ -26,3 +27,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1809379802]
+stream = ExtResource("3_m2rsc")
+bus = &"SFX"

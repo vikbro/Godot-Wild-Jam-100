@@ -14,7 +14,7 @@ func change_scene(path: String, duration := 0.6, center := Vector2(0.5, 0.5)) ->
 	_set_progress(0.0)
 	_circle.visible = true
 	_circle.mouse_filter = Control.MOUSE_FILTER_STOP  # block clicks mid-transition
-	#SFX transition here
+	$AudioStreamPlayer.play()
 
 	var tw := create_tween()
 	tw.tween_method(_set_progress, 0.0, 1.0, duration) \

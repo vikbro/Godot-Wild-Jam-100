@@ -9,7 +9,7 @@ func GetName()->String:
 	return "Heal"
 
 func GetEffectText(strength:int)->String:
-	return "Heal +%d" % strength
+	return "Heal + %d" % strength
 
-func Selected(strength:int)->void:
+func Selected()->void:
 	Player.instance.stats.heal(strength)

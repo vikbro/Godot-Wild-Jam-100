@@ -1,5 +1,9 @@
 [gd_scene format=3 uid="uid://ctevdobgdh0r5"]
 
+[ext_resource type="AudioStream" uid="uid://uojvmmt0rwhk" path="res://sound/test4.mp3" id="9_dmntr"]
+[ext_resource type="Script" uid="uid://v0ssylt7tjut" path="res://scripts/music.gd" id="10_rn40d"]
+[ext_resource type="AudioStream" uid="uid://bagpgjeid83sl" path="res://sound/click.mp3" id="11_rn40d"]
+[ext_resource type="AudioStream" uid="uid://gd7jqmf051e8" path="res://sound/pop.mp3" id="12_8wa8x"]
 [ext_resource type="Shader" uid="uid://bjccqardig00g" path="res://shaders/arc_text.gdshader" id="arc_shader"]
 [ext_resource type="PackedScene" uid="uid://dwly352raq802" path="res://scene/UI/background.tscn" id="background"]
 [ext_resource type="PackedScene" uid="uid://c4qfaxxdp2ncy" path="res://scene/UI/spin_dial.tscn" id="dial"]
@@ -94,12 +98,14 @@ layout_mode = 2
 focus_neighbor_bottom = NodePath("../../BackButton")
 focus_next = NodePath("../MusicDial")
 focus_previous = NodePath("../SfxDial")
+audio_bus_name = "Master"
 
 [node name="MusicDial" parent="Dials" unique_id=1402099026 instance=ExtResource("dial")]
 layout_mode = 2
 focus_neighbor_bottom = NodePath("../../BackButton")
 focus_next = NodePath("../SfxDial")
 focus_previous = NodePath("../MasterDial")
+audio_bus_name = "Music"
 
 [node name="Knob" parent="Dials/MusicDial" index="2" unique_id=1396146086]
 material = ExtResource("pattern_olive")
@@ -112,6 +118,7 @@ layout_mode = 2
 focus_neighbor_bottom = NodePath("../../BackButton")
 focus_next = NodePath("../MasterDial")
 focus_previous = NodePath("../MusicDial")
+audio_bus_name = "SFX"
 
 [node name="Knob" parent="Dials/SfxDial" index="2" unique_id=1396146086]
 material = ExtResource("pattern_wine")
@@ -135,7 +142,7 @@ theme_override_font_sizes/font_size = 20
 text = "Spin a dial clockwise to turn it up, anticlockwise to turn it down  ·  wheel or ← → also work"
 horizontal_alignment = 1
 
-[node name="BackButton" type="Button" parent="." unique_id=990660837]
+[node name="BackButton" type="Button" parent="." unique_id=990660837 node_paths=PackedStringArray("buttonPressAudio")]
 material = ExtResource("pattern_wine")
 layout_mode = 1
 anchors_preset = 7
@@ -155,6 +162,7 @@ mouse_default_cursor_shape = 2
 theme_type_variation = &"PatternButton"
 script = ExtResource("juicy")
 pop_in_delay = 0.6
+buttonPressAudio = NodePath("../AudioStreamPlayer4")
 
 [node name="Label" type="Label" parent="BackButton" unique_id=461047186]
 layout_mode = 1
@@ -167,6 +175,22 @@ theme_type_variation = &"ButtonLabelSmall"
 text = "BACK"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=130655274]
+stream = ExtResource("9_dmntr")
+autoplay = true
+bus = &"Music"
+script = ExtResource("10_rn40d")
+
+[node name="AudioStreamPlayer2" type="AudioStreamPlayer" parent="." unique_id=293700365]
+stream = ExtResource("11_rn40d")
+bus = &"SFX"
+
+[node name="AudioStreamPlayer3" type="AudioStreamPlayer" parent="." unique_id=1093875181]
+stream = ExtResource("12_8wa8x")
+bus = &"SFX"
+
+[node name="AudioStreamPlayer4" type="AudioStreamPlayer" parent="." unique_id=1499801289]
 
 [connection signal="pressed" from="BackButton" to="." method="_on_back_pressed"]
 

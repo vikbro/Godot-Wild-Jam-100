@@ -3,6 +3,7 @@ extends Range
 
 @export var turns_for_full := 1.0
 @export var key_step := 0.05
+@export var audio_bus_name:String
 
 var _dragging := false
 var _last_angle := 0.0
@@ -26,12 +27,14 @@ func _pop(target: float) -> void:
 		.set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
 
 func _on_value_changed(new_value: float) -> void:
-
+	var index= AudioServer.get_bus_index(audio_bus_name)
+	AudioServer.set_bus_volume_db(index, linear_to_db(new_value)*2 + 6)
+	
 	_update_visuals()
 	var tick := roundi(new_value * 20.0)
 	if tick != _last_tick:
 		_last_tick = tick
-#		SFX for ticking
+		$"../../AudioStreamPlayer2".play()
 
 func _update_visuals() -> void:
 	_knob.rotation = ratio * TAU * turns_for_full
@@ -75,7 +78,8 @@ func _nudge(amount: float) -> void:
 func _shake() -> void:
 	if _shake_tween and _shake_tween.is_running():
 		return
-#	Add X SFX
+	
+	$"../../AudioStreamPlayer3".play()
 	var x := _knob.position.x
 	_shake_tween = create_tween()
 	for offset in [6.0, -6.0, 4.0, -4.0, 0.0]:

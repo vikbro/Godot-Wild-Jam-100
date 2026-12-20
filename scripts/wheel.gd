@@ -26,7 +26,7 @@ var currentRotation = 0
 
 @export var maxSpeed:float
 @export var startingLabel:Label
-
+@export var maxClick:float = 0.1;
 @export var textures:Array[Texture2D]
 
 static var instance:Wheel
@@ -116,6 +116,7 @@ func NormalizeAndFindSection() ->SectionToWeight:
 			return section
 	return allSections[allSections.size() - 1]
 
+var currentTimeForClick:float = 0;
 
 func _physics_process(delta: float) -> void:
 	if currentSpeed > 0:
@@ -123,12 +124,17 @@ func _physics_process(delta: float) -> void:
 		currentRotation+=currentSpeed*delta
 		currentSpeed += acceleration*delta
 		
+		currentTimeForClick+= delta
+		if currentTimeForClick > maxClick:
+			currentTimeForClick = 0;
+			$AudioStreamPlayer.play()
+		
 		if currentSpeed<1:
 			currentSpeed=0
 			var section:SectionToWeight = NormalizeAndFindSection()
 			canSpin = true;
 			Events.player_effect_played.emit(section.section.GetEffectText(section.strength), section.color)
-			section.section.Selected(section.strength)
+			section.section.Selected()
 
 func CalculateAcceleration() ->float:
 	return -maxSpeed/timeToSpinFor
