@@ -14,7 +14,7 @@ func _ready() -> void:
 	
 	var heal:Section = Heal.new();
 	#var enemyTurn:Section = EnemyTurnSection.new();
-	var dmgAll:Section = TurnHPIntoBlock.new();
+	var dmgAll:Section = DealDamage.new();
 	var popularity:Section = Popularity.new();
 	
 	#Player.instance.add_child(dmgAll)

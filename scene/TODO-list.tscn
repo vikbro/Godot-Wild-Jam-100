@@ -207,10 +207,10 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 190.0
-offset_top = 40.0
-offset_right = -40.0
-offset_bottom = -40.0
+offset_left = 115.72222
+offset_top = 453.0556
+offset_right = -114.27777
+offset_bottom = 373.0556
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -221,6 +221,10 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -11.777772
+offset_top = 526.9445
+offset_right = -11.777771
+offset_bottom = 526.9446
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -231,6 +235,10 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 1375.7223
+offset_top = 85.277794
+offset_right = 1375.7223
+offset_bottom = 85.27777
 grow_horizontal = 2
 grow_vertical = 2
 theme_type_variation = &"TodoHint"
@@ -241,14 +249,17 @@ autowrap_mode = 3
 
 [node name="ChangeWeight" parent="." unique_id=199833204 instance=ExtResource("3_031so")]
 unique_name_in_owner = true
+position = Vector2(-5, 0)
 wheelRadius = 250.0
 
 [node name="AddSectionScene" parent="." unique_id=241000573 instance=ExtResource("5_534iy")]
 unique_name_in_owner = true
-position = Vector2(3100, 0)
+z_index = 4
+position = Vector2(3109, 13)
 
 [node name="BoostStrength" parent="." unique_id=293605881 instance=ExtResource("16_psifc")]
 unique_name_in_owner = true
+position = Vector2(-5, 0)
 wheelRadius = 250.0
 
 [node name="newSectionPosition" type="Node2D" parent="." unique_id=767125091]

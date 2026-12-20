@@ -31,6 +31,7 @@ func _set_orbit_speed(target: float) -> void:
 	_speed_tween.tween_property(_orbit_animation, "speed_scale", target, 0.5)
 
 func _on_play_pressed() -> void:
+	Player.instance.stats.heal(10000000)
 	Transition.change_scene(GAME_SCENE)
 
 func _on_options_pressed() -> void:

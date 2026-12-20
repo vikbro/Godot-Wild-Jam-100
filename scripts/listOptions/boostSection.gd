@@ -8,3 +8,4 @@ func setUp():
 func chosen(): 
 	changeWeight.shouldWork = true;
 	optionChosen.emit(self)
+	canEnterBattle = false;

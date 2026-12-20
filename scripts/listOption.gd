@@ -10,6 +10,8 @@ signal optionChosen(option:listOption)
 @export var checkBox:CheckBox
 @export var sectionsPosition:Vector2
 
+static var canEnterBattle:bool = true;
+
 var active:bool=false
 
 func setUp():

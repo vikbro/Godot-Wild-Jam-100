@@ -13,6 +13,7 @@ func _input(event: InputEvent) -> void:
 		wheelModifier.SectionChosen(Wheel.instance.GetSectionByAngle(angle +PI))
 		shouldWork = false
 		isGlowing = false
+		listOption.canEnterBattle = true;
 		Wheel.instance.StopHighlighting()
 
 func _on_control_mouse_entered() -> void:

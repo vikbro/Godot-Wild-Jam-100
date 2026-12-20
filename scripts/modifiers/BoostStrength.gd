@@ -8,3 +8,5 @@ func setUp():
 func chosen(): 
 	changeStrength.shouldWork = true;
 	optionChosen.emit(self)
+	canEnterBattle = false;
+	print("test")

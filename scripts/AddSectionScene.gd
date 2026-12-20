@@ -41,6 +41,7 @@ func Choose(section_:Section) ->void:
 		display.visible = false
 	
 	Wheel.instance.AddNewSectionByPercentage(section_, weight, Color.RED,10)
+	listOption.canEnterBattle = true;
 
 func getNextTexture() -> Texture2D:
 	return Wheel.instance.getNextTexture()
