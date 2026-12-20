@@ -90,6 +90,7 @@ func _free_spot() -> Node2D:
 func _on_child_exiting_tree(node: Node) -> void:
 	if self.get_children().size() == 1:
 		$"../TodoList".open();
+		$"../Button".disabled = false
 
 func getEnemies() -> Array[Enemy]:
 	return self.get_children() as Array[Enemy]

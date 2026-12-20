@@ -159,9 +159,11 @@ func Spin() -> void:
 	return
 
 static func Lock():
+	print("locked")
 	instance.canSpin = false;
 
 static func Unlock():
+	print("unlocked")
 	instance.canSpin = true;
 
 func getTotalOfWeights() ->float:

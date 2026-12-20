@@ -59,6 +59,8 @@ func open() -> void:
 	%AddSectionScene.start()
 	%AddSectionScene.global_position = sectionsStartingPosition.global_position
 	
+	Wheel.Unlock()
+	
 	is_open = true
 	show()  
 	_ui.show()
@@ -82,6 +84,7 @@ func close() -> void:
 	if not is_open:
 		return
 	is_open = false
+	Wheel.Unlock()
 	_kill(_ui_tween)
 	_ui_tween = create_tween().set_parallel()
 	_ui_tween.tween_property(_ui, "modulate:a", 0.0, close_time)
