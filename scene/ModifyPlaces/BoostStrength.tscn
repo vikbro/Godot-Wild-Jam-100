@@ -9,5 +9,5 @@ wheelModifier = NodePath("BoostStrengthOfSection")
 
 [node name="BoostStrengthOfSection" type="Node" parent="." unique_id=2145442078]
 script = ExtResource("2_nl7o5")
-amount = 2.0
+amount = 1.5
 metadata/_custom_type_script = "uid://ctrkgx518j7q0"

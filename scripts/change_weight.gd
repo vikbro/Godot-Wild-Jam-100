@@ -14,6 +14,7 @@ func _input(event: InputEvent) -> void:
 		shouldWork = false
 		isGlowing = false
 		listOption.canEnterBattle = true;
+		Wheel.instance.z_index = 0
 		Wheel.instance.StopHighlighting()
 
 func _on_control_mouse_entered() -> void:
