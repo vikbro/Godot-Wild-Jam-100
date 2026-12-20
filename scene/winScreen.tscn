@@ -4,9 +4,14 @@
 [ext_resource type="Shader" uid="uid://lnwhf8vto05k" path="res://shaders/winScreen.gdshader" id="2_10ndg"]
 [ext_resource type="Texture2D" uid="uid://tr1ga1njpxgn" path="res://sprites/bakground win.png" id="2_c3uc5"]
 [ext_resource type="Texture2D" uid="uid://bxqib5ehirh8g" path="res://sprites/arrow_new.png" id="3_l10wu"]
+[ext_resource type="Texture2D" uid="uid://588skwjped46" path="res://sprites/tiled_textures/tiled_texture_7_skull.png" id="5_lwoit"]
+[ext_resource type="Texture2D" uid="uid://jc46lyojyv0f" path="res://sprites/tiled_textures/tiled_texture_9_crown.png" id="6_yxopo"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_c3uc5"]
 shader = ExtResource("2_10ndg")
+shader_parameter/rect_size = Vector2(300, 300)
+shader_parameter/textureWin = ExtResource("6_yxopo")
+shader_parameter/textureLose = ExtResource("5_lwoit")
 
 [sub_resource type="Gradient" id="Gradient_xn77j"]
 interpolation_mode = 1
