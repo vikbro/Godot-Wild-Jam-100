@@ -237,6 +237,6 @@ func boostSectionStrength(section:Section, amount:float):
 	for sectionInfo in allSections:
 		
 		if(sectionInfo.section == section):
-			sectionInfo.section.strength += amount
+			sectionInfo.section.strength += amount*float(sectionInfo.section.strength)
 	
 	FixWheel()

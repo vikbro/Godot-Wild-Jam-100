@@ -1,8 +1,8 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://baea2u548asdx"]
 
-[ext_resource type="Script" uid="uid://b3g2u56eqaiyi" path="res://scripts/Enemy/enemy_action_picker.gd" id="picker"]
-[ext_resource type="Script" uid="uid://cs8fktec8t25y" path="res://enemies/block_action.gd" id="block"]
 [ext_resource type="Script" uid="uid://cqrnxb0bwuv0v" path="res://enemies/attack_action.gd" id="attack"]
+[ext_resource type="Script" uid="uid://cs8fktec8t25y" path="res://enemies/block_action.gd" id="block"]
+[ext_resource type="Script" uid="uid://b3g2u56eqaiyi" path="res://scripts/Enemy/enemy_action_picker.gd" id="picker"]
 [ext_resource type="Script" uid="uid://qqqgfvadgxhq" path="res://enemies/rage_action.gd" id="rage"]
 
 [node name="PoliceAI" type="Node" unique_id=869949150]
@@ -10,24 +10,24 @@ script = ExtResource("picker")
 
 [node name="BlockAction" type="Node" parent="." unique_id=1807665179]
 script = ExtResource("block")
+block = 7
 type = 1
 chance_weight = 2
 display_name = "Block"
 display_color = Color(0.45, 0.72, 1, 1)
-block = 5
 
 [node name="AttackAction" type="Node" parent="." unique_id=1582723311]
 script = ExtResource("attack")
+damage = 10
 type = 1
 chance_weight = 2
 display_name = "Attack"
 display_color = Color(1, 0.36, 0.32, 1)
-damage = 6
 
 [node name="RageAction" type="Node" parent="." unique_id=1907131032]
 script = ExtResource("rage")
+damage = 20
 type = 1
 chance_weight = 1
 display_name = "Rage"
 display_color = Color(1, 0.55, 0.2, 1)
-damage = 5

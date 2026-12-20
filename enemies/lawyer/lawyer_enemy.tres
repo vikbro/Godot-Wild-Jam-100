@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemyStats" format=3 uid="uid://cgrhweblv8q3r"]
+[gd_resource type="Resource" script_class="EnemyStats" format=3 uid="uid://6jt7fju52x5c"]
 
 [ext_resource type="Texture2D" uid="uid://d0xwcy7lp8yig" path="res://sprites/lawyer/lawyer_art.png" id="2_q71tw"]
 [ext_resource type="Material" uid="uid://cd4vgt0qdyn0n" path="res://custom_resources/pattern_enemy.tres" id="5_q71tw"]
@@ -13,5 +13,5 @@ silhouette = ExtResource("silhouette")
 silhouette_material = ExtResource("5_q71tw")
 character_art = ExtResource("2_q71tw")
 ai = ExtResource("ai")
-max_health = 12
+max_health = 100
 metadata/_custom_type_script = "uid://da3u6107w3pen"

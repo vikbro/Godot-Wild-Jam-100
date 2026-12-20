@@ -4,13 +4,15 @@ void vertex() {
 	// Called for every vertex the material is visible on.
 }
 
+uniform sampler2D textureWin;
+uniform sampler2D textureLose;
 void fragment() {
 	
 	if(distance(UV,vec2(0.5,0.5))<0.5)
 	{
 		if(UV.x<0.5)
 		{
-			COLOR = vec4(0,1,0,1);
+			COLOR = texture(textureWin,UV);
 		}
 		else
 		{
