@@ -1,7 +1,8 @@
 [gd_resource type="Resource" script_class="EnemyStats" format=3 uid="uid://mwro12p88d53"]
 
+[ext_resource type="Texture2D" uid="uid://b26ciei42h44g" path="res://sprites/ceo/ceo_art.png" id="2_murqy"]
+[ext_resource type="Material" uid="uid://cd4vgt0qdyn0n" path="res://custom_resources/pattern_enemy.tres" id="5_murqy"]
 [ext_resource type="PackedScene" path="res://enemies/ceo/ceo_ai.tscn" id="ai"]
-[ext_resource type="Material" path="res://custom_resources/pattern_wine.tres" id="pattern"]
 [ext_resource type="Texture2D" uid="uid://8ffr8ka8rj8t" path="res://sprites/ceo/ceo_stockholder.png" id="silhouette"]
 [ext_resource type="Script" uid="uid://da3u6107w3pen" path="res://custom_resources/enemy_stats.gd" id="stats"]
 
@@ -9,7 +10,8 @@
 script = ExtResource("stats")
 enemy_name = "CEO"
 silhouette = ExtResource("silhouette")
-silhouette_material = ExtResource("pattern")
+silhouette_material = ExtResource("5_murqy")
+character_art = ExtResource("2_murqy")
 ai = ExtResource("ai")
 max_health = 30
 metadata/_custom_type_script = "uid://da3u6107w3pen"

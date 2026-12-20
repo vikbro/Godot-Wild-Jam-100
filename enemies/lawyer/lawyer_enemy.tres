@@ -1,15 +1,17 @@
-[gd_resource type="Resource" script_class="EnemyStats" format=3]
+[gd_resource type="Resource" script_class="EnemyStats" format=3 uid="uid://cgrhweblv8q3r"]
 
-[ext_resource type="Script" uid="uid://da3u6107w3pen" path="res://custom_resources/enemy_stats.gd" id="stats"]
-[ext_resource type="Texture2D" uid="uid://cwydomx3ppf4" path="res://sprites/lawyer/lawyer_silhoutte.png" id="silhouette"]
-[ext_resource type="Material" uid="uid://t1pyebw8ek7w" path="res://custom_resources/pattern_rust.tres" id="pattern"]
+[ext_resource type="Texture2D" uid="uid://d0xwcy7lp8yig" path="res://sprites/lawyer/lawyer_art.png" id="2_q71tw"]
+[ext_resource type="Material" uid="uid://cd4vgt0qdyn0n" path="res://custom_resources/pattern_enemy.tres" id="5_q71tw"]
 [ext_resource type="PackedScene" path="res://enemies/lawyer/lawyer_ai.tscn" id="ai"]
+[ext_resource type="Texture2D" uid="uid://cwydomx3ppf4" path="res://sprites/lawyer/lawyer_silhoutte.png" id="silhouette"]
+[ext_resource type="Script" uid="uid://da3u6107w3pen" path="res://custom_resources/enemy_stats.gd" id="stats"]
 
 [resource]
 script = ExtResource("stats")
 enemy_name = "LAWYER"
 silhouette = ExtResource("silhouette")
-silhouette_material = ExtResource("pattern")
+silhouette_material = ExtResource("5_q71tw")
+character_art = ExtResource("2_q71tw")
 ai = ExtResource("ai")
 max_health = 12
 metadata/_custom_type_script = "uid://da3u6107w3pen"

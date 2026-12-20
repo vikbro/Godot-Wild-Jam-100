@@ -51,6 +51,7 @@ texture = ExtResource("6_xmqof")
 
 [node name="CharacterArt" type="Sprite2D" parent="CanvasGroup" unique_id=1634696969]
 unique_name_in_owner = true
+z_index = 1
 texture = ExtResource("7_xv37b")
 offset = Vector2(6.07, 0)
 
@@ -84,12 +85,8 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="StatsUI" parent="." unique_id=1587803257 instance=ExtResource("3_mhnji")]
-offset_left = -163.0
-offset_top = 89.0
-offset_right = -73.0
-offset_bottom = 105.0
-scale = Vector2(3.925, 3.925)
-metadata/_edit_use_anchors_ = true
+offset_top = 55.0
+offset_bottom = 155.0
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]
 [connection signal="area_exited" from="." to="." method="_on_area_exited"]

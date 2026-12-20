@@ -8,7 +8,7 @@
 [ext_resource type="Script" uid="uid://c0c7tmk25pt0v" path="res://scripts/UI/main_menu.gd" id="menu"]
 [ext_resource type="Material" uid="uid://bwhg02tnwa88l" path="res://custom_resources/pattern_olive.tres" id="pattern_olive"]
 [ext_resource type="Material" uid="uid://t1pyebw8ek7w" path="res://custom_resources/pattern_rust.tres" id="pattern_rust"]
-[ext_resource type="Material" path="res://custom_resources/pattern_wine.tres" id="pattern_wine"]
+[ext_resource type="Material" uid="uid://tu5ooc5mtski" path="res://custom_resources/pattern_wine.tres" id="pattern_wine"]
 [ext_resource type="Script" uid="uid://dqhn7dfbh16px" path="res://scripts/UI/pie_chart.gd" id="pie"]
 [ext_resource type="Texture2D" uid="uid://dlg1nibqxdo10" path="res://sprites/pie_disc.png" id="pie_disc"]
 
@@ -171,9 +171,9 @@ anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -600.0
-offset_top = 70.0
+offset_top = 34.0
 offset_right = 600.0
-offset_bottom = 340.0
+offset_bottom = 304.0
 grow_horizontal = 2
 mouse_filter = 2
 theme_override_colors/default_color = Color(0.953, 0.863, 0.627, 1)
@@ -185,7 +185,7 @@ theme_override_constants/shadow_offset_y = 8
 theme_override_constants/outline_size = 16
 theme_override_font_sizes/normal_font_size = 100
 bbcode_enabled = true
-text = "[center][wave amp=50.0 freq=2.0]REVOLUTION[/wave][/center]"
+text = "[center][wave amp=50.0 freq=2.0]WHEEL OF REVOLUTION[/wave][/center]"
 scroll_active = false
 autowrap_mode = 0
 
@@ -195,6 +195,8 @@ anchor_left = 0.5
 anchor_top = 0.62
 anchor_right = 0.5
 anchor_bottom = 0.62
+offset_top = 24.23999
+offset_bottom = 24.23999
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
