@@ -22,12 +22,18 @@ func start():
 	Player.instance.add_child(dmgAll)
 	
 	var texture = getNextTexture()
+	var chosenAlready : Array[Section]
+	
 	for display:section_display in displays:
 		display.sectionChosen.connect(Choose)
 		display.SetTexture(texture)
 		
 		var sectionPicked = allAvaliableSectionTypes.pick_random()
+		chosenAlready.append(sectionPicked)
+		allAvaliableSectionTypes.erase(sectionPicked)
 		display.SetSection(sectionPicked)
+	
+	allAvaliableSectionTypes += chosenAlready
 
 func Choose(section_:Section) ->void:
 	for display:section_display in displays:

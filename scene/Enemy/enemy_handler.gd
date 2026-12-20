@@ -8,10 +8,13 @@ class_name EnemyHandler
 var _turn_queue: Array = []
 var _in_turn := false
 
+static var instance:EnemyHandler
+
 func _ready() -> void:
 	Events.player_turn_ended.connect(start_turn)
 	Events.enemy_action_complete.connect(_on_enemy_action_complete)
 	Events.enemySpawned.connect(AddEnemy)
+	instance = self
 
 func reset_enemy_actions() -> void:
 	for child in get_children():
@@ -87,3 +90,6 @@ func _free_spot() -> Node2D:
 func _on_child_exiting_tree(node: Node) -> void:
 	if self.get_children().size() == 1:
 		$"../TodoList".open();
+
+func getEnemies() -> Array[Enemy]:
+	return self.get_children() as Array[Enemy]

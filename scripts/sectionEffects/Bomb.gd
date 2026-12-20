@@ -8,7 +8,8 @@ func GetTooltipText():
 func GetName()->String:
 	return "bomb " + str(strength)
 
-func Selected()->void:
+func Selected()->bool:
 	var enemy:Enemy = await ChooseTarget();
 	enemy.stats.addBombStacks(strength);
-	pass
+	finished.emit()
+	return true

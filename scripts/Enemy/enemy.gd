@@ -96,7 +96,8 @@ func do_turn() -> void:
 		# if its in the tree for its death animation skip its turn.
 		Events.enemy_action_complete.emit.call_deferred(self)
 		return
-	stats.block = 0
+	stats.block = stats.hardBlock
+	stats.hardBlock = 0
 	
 	if not current_action:
 		# Nothing to do: still report back, or the handler waits forever.
@@ -136,6 +137,17 @@ func update_action() -> void:
 	var new_conditional_action := enemy_action_picker.get_first_conditional_action()
 	if new_conditional_action and current_action != new_conditional_action:
 		current_action = new_conditional_action
+
+func Direct_damage(damage:int):
+	if stats.health <= 0 or _dying:
+		return
+	
+	stats.Direct_damage(damage)
+	if damage > 0:
+		flash()
+	
+	if stats.health <=0:
+		die()
 
 func take_damage(damage: int) -> void:
 	if stats.health <= 0 or _dying:

@@ -8,6 +8,7 @@ func GetTooltipText():
 func GetName()->String:
 	return "Split"
 
-func Selected()->void:
+func Selected()->bool:
 	Wheel.instance.DoubleSections();
-	pass
+	finished.emit()
+	return true

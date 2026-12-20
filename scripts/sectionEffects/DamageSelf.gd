@@ -8,6 +8,6 @@ func GetTooltipText():
 func GetName()->String:
 	return "Damage"
 
-func Selected()->void:
+func Selected()->bool:
 	Player.instance.stats.take_damage(strength)
-	pass
+	return true

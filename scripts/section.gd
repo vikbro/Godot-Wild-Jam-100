@@ -2,6 +2,8 @@ class_name Section
 
 extends Node
 
+signal finished;
+
 var strength:int
 
 func GetTooltipText():
@@ -10,8 +12,8 @@ func GetTooltipText():
 func GetName()->String:
 	return "noSectionType"
 
-func Selected()->void:
-	pass
+func Selected()->bool:
+	return true
 
 func GetEffectText(strength:int)->String:
 	return GetName()

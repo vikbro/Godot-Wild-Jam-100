@@ -248,6 +248,7 @@ position = Vector2(3100, 0)
 
 [node name="BoostStrength" parent="." unique_id=293605881 instance=ExtResource("16_psifc")]
 unique_name_in_owner = true
+wheelRadius = 250.0
 
 [node name="newSectionPosition" type="Node2D" parent="." unique_id=767125091]
 unique_name_in_owner = true

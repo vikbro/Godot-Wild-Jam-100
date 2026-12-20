@@ -12,6 +12,7 @@ const MAX_BOMBS := 10
 
 var health : int : set = set_health
 var block : int : set = set_block
+var hardBlock:int
 var bombStacks:int : set = set_bomb_stacks
 
 func addBombStacks(value:int):
@@ -41,6 +42,11 @@ func take_damage(damage : int) -> void:
 	var initiral_damage = damage
 	damage = clampi(damage - block,0,damage)
 	self.block = clampi(block - initiral_damage, 0, block)
+	self.health -= damage
+
+func Direct_damage(damage:int):
+	if damage <=0:
+		return
 	self.health -= damage
 
 func heal(amount : int) -> void:

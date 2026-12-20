@@ -8,7 +8,8 @@ func GetName()->String:
 func GetTooltipText():
 	return "deals 5 damage"
 
-func Selected()->void:
+func Selected()->bool:
 	var enemy:Enemy = await ChooseTarget();
 	enemy.take_damage(strength);
-	pass
+	finished.emit()
+	return true

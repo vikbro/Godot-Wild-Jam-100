@@ -8,6 +8,7 @@ func GetName()->String:
 func GetTooltipText():
 	return "ENEMIES ATTACK"
 
-func Selected()->void:
+func Selected()->bool:
 	Events.player_turn_ended.emit()
-	pass
+	finished.emit()
+	return true

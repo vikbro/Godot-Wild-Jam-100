@@ -9,7 +9,7 @@ class_name StatsUI
 @onready var health_label: Label = %HealthLabel
 
 func update_stats(stats: Stats) -> void:
-	block_label.text = str(stats.block)
+	block_label.text = str(stats.block + stats.hardBlock)
 	health_label.text = str(stats.health)
 	
 	block.visible = stats.block > 0
