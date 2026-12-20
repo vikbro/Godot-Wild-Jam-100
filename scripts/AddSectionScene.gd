@@ -25,7 +25,8 @@ func start():
 	var chosenAlready : Array[Section]
 	
 	for display:section_display in displays:
-		display.sectionChosen.connect(Choose)
+		if not display.sectionChosen.is_connected(Choose):
+			display.sectionChosen.connect(Choose)
 		display.SetTexture(texture)
 		
 		var sectionPicked = allAvaliableSectionTypes.pick_random()

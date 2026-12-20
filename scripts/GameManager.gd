@@ -17,9 +17,9 @@ func _ready() -> void:
 	var dmgAll:Section = TurnHPIntoBlock.new();
 	var popularity:Section = Popularity.new();
 	
-	Player.instance.add_child(dmgAll)
-	Player.instance.add_child(heal)
-	Player.instance.add_child(popularity)
+	#Player.instance.add_child(dmgAll)
+	#Player.instance.add_child(heal)
+	#Player.instance.add_child(popularity)
 	#Player.instance.add_child(enemyTurn)
 	
 	Wheel.instance.AddNewSection(dmgAll, 20, Color.BLUE, 5)

@@ -21,6 +21,7 @@ func start() -> void:
 func optionPicked(option:battle_list_option):
 	#tuk moga da kaja na marto edin trik s unique
 	$"../../../../../..".close()
+	Wheel.Unlock()
 	
 	for enemy in option.battleInfo.enemies:
 		var enemyObject : Enemy = enemyScene.instantiate()
