@@ -6,6 +6,6 @@
 
 [resource]
 script = ExtResource("2_ore6o")
-enemies = Array[ExtResource("1_42a6c")]([ExtResource("2_hiwpq"), ExtResource("2_hiwpq"), ExtResource("2_hiwpq")])
+enemies = Array[ExtResource("1_42a6c")]([ExtResource("2_hiwpq")])
 name = "HUGE COMPANY!!!"
 metadata/_custom_type_script = "uid://b2ntx3pdovo56"

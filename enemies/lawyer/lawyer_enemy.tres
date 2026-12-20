@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="EnemyStats" format=3]
+
+[ext_resource type="Script" uid="uid://da3u6107w3pen" path="res://custom_resources/enemy_stats.gd" id="stats"]
+[ext_resource type="Texture2D" uid="uid://cwydomx3ppf4" path="res://sprites/lawyer/lawyer_silhoutte.png" id="silhouette"]
+[ext_resource type="Material" uid="uid://t1pyebw8ek7w" path="res://custom_resources/pattern_rust.tres" id="pattern"]
+[ext_resource type="PackedScene" path="res://enemies/lawyer/lawyer_ai.tscn" id="ai"]
+
+[resource]
+script = ExtResource("stats")
+enemy_name = "LAWYER"
+silhouette = ExtResource("silhouette")
+silhouette_material = ExtResource("pattern")
+ai = ExtResource("ai")
+max_health = 12
+metadata/_custom_type_script = "uid://da3u6107w3pen"

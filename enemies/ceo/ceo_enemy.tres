@@ -1,17 +1,15 @@
 [gd_resource type="Resource" script_class="EnemyStats" format=3 uid="uid://mwro12p88d53"]
 
-[ext_resource type="PackedScene" uid="uid://dv4vnndkknn5s" path="res://enemies/test/test_enemy_ai.tscn" id="1_murqy"]
-[ext_resource type="Script" uid="uid://da3u6107w3pen" path="res://custom_resources/enemy_stats.gd" id="1_xart6"]
-[ext_resource type="Texture2D" uid="uid://dfd7l5bxnmpbn" path="res://sprites/taxman/fedora.png" id="2_hw4c1"]
-[ext_resource type="Texture2D" uid="uid://8ffr8ka8rj8t" path="res://sprites/ceo/ceo_stockholder.png" id="4_lxkig"]
-[ext_resource type="Material" uid="uid://bwhg02tnwa88l" path="res://custom_resources/pattern_olive.tres" id="5_kv667"]
+[ext_resource type="PackedScene" path="res://enemies/ceo/ceo_ai.tscn" id="ai"]
+[ext_resource type="Material" path="res://custom_resources/pattern_wine.tres" id="pattern"]
+[ext_resource type="Texture2D" uid="uid://8ffr8ka8rj8t" path="res://sprites/ceo/ceo_stockholder.png" id="silhouette"]
+[ext_resource type="Script" uid="uid://da3u6107w3pen" path="res://custom_resources/enemy_stats.gd" id="stats"]
 
 [resource]
-script = ExtResource("1_xart6")
+script = ExtResource("stats")
 enemy_name = "CEO"
-silhouette = ExtResource("4_lxkig")
-silhouette_material = ExtResource("5_kv667")
-character_art = ExtResource("2_hw4c1")
-ai = ExtResource("1_murqy")
-max_health = 7
+silhouette = ExtResource("silhouette")
+silhouette_material = ExtResource("pattern")
+ai = ExtResource("ai")
+max_health = 30
 metadata/_custom_type_script = "uid://da3u6107w3pen"

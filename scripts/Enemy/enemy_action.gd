@@ -20,3 +20,12 @@ func is_performable() -> bool:
 
 func perform_action() -> void:
 	pass
+
+func finish(delay := 0.0) -> void:
+	var who := enemy
+	if delay <= 0.0:
+		Events.enemy_action_complete.emit.call_deferred(who)
+		return
+#	If enemy dies during it's own turn
+	get_tree().create_timer(delay, false).timeout.connect(
+		Events.enemy_action_complete.emit.bind(who))

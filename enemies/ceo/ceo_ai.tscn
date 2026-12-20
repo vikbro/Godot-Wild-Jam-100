@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://b3g2u56eqaiyi" path="res://scripts/Enemy/enemy_action_picker.gd" id="picker"]
+[ext_resource type="Script" uid="uid://bk62jgyw5fth" path="res://enemies/spawn_minions_action.gd" id="spawn"]
+[ext_resource type="Script" uid="uid://cs8fktec8t25y" path="res://enemies/block_action.gd" id="block"]
+[ext_resource type="Script" uid="uid://cqrnxb0bwuv0v" path="res://enemies/attack_action.gd" id="attack"]
+[ext_resource type="Resource" path="res://enemies/stockholder/stockholder_enemy.tres" id="stockholder_stats"]
+[ext_resource type="PackedScene" uid="uid://dj0r2dc3t4kys" path="res://scene/Enemy/enemy.tscn" id="enemy_scene"]
+
+[node name="CeoAI" type="Node" unique_id=1766358331]
+script = ExtResource("picker")
+
+[node name="SpawnStockholders" type="Node" parent="." unique_id=634836507]
+script = ExtResource("spawn")
+type = 0
+display_name = "Call the stockholders!"
+display_color = Color(0.45, 1, 0.55, 1)
+minion_stats = ExtResource("stockholder_stats")
+minion_scene = ExtResource("enemy_scene")
+count = 2
+health_threshold = 0.5
+
+[node name="FatStackBlock" type="Node" parent="." unique_id=1493662250]
+script = ExtResource("block")
+type = 1
+chance_weight = 1
+display_name = "Fat Stack Block"
+display_color = Color(1, 0.82, 0.3, 1)
+block = 10
+
+[node name="SmallAttack" type="Node" parent="." unique_id=211354012]
+script = ExtResource("attack")
+type = 1
+chance_weight = 1
+display_name = "Small attack"
+display_color = Color(1, 0.36, 0.32, 1)
+damage = 3
